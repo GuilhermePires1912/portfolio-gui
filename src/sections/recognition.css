@@ -1,0 +1,62 @@
+.rc-awards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+  counter-reset: aw;
+}
+
+.rc-awards li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: clamp(18px, 3vh, 28px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rc-prize {
+  font: 400 clamp(18px, 2vw, 28px) / 1.25 var(--disp);
+  transition: color 0.25s;
+}
+
+.rc-awards li:hover .rc-prize {
+  color: var(--acc);
+}
+
+.rc-camp {
+  font: 14px var(--mono);
+  color: var(--mute);
+  text-align: right;
+}
+
+.rc-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 4vw, 64px);
+  padding-top: clamp(40px, 6vh, 72px);
+}
+
+.rc-quotes figure {
+  margin: 0;
+}
+
+.rc-quotes blockquote {
+  margin: 0 0 14px;
+  font: 500 clamp(18px, 1.6vw, 22px) / 1.45 var(--sans);
+}
+
+.rc-quotes figcaption {
+  font: 13px var(--mono);
+  color: var(--mute);
+}
+
+@media (max-width: 760px) {
+  .rc-awards li,
+  .rc-quotes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rc-camp {
+    text-align: left;
+  }
+}
