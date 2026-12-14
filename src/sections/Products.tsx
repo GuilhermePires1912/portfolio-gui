@@ -116,7 +116,7 @@ export function Products() {
       <div className="wrap">
         <div className="sec-h">
           <h2>{t({ en: 'Products I built', pt: 'Produtos que construí' })}</h2>
-          <p>{t({ en: 'Hover a product to see it as code.', pt: 'Passe o cursor num produto para vê-lo em código.' })}</p>
+          <p className="pd-hint">{t({ en: 'Hover a product to see it as code.', pt: 'Passe o cursor num produto para vê-lo em código.' })}</p>
         </div>
 
         {products.map((p) => (
