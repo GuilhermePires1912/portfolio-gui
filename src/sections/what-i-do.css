@@ -62,34 +62,170 @@
   transform: scale(1);
 }
 
-.wd-flow {
-  width: 100%;
+.wd-sql {
   height: 100%;
-  display: block;
+  padding: clamp(12px, 1.6vw, 20px);
+  color: #e8e8ea;
+  font: clamp(10px, 0.9vw, 12.5px) / 1.7 var(--mono);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
 }
 
-.wd-flow rect {
-  fill: none;
-  stroke: #fff;
-  stroke-opacity: 0.5;
+.wd-sql > * {
+  flex-shrink: 0;
 }
 
-.wd-flow text {
-  fill: #fff;
-  font: 11px var(--mono);
+.wd-sql .q {
+  margin: 0;
+  white-space: pre;
+  overflow: hidden;
 }
 
-.wd-flow path {
-  fill: none;
-  stroke: #7484ff;
-  stroke-width: 1.5;
-  stroke-dasharray: 4 5;
-  animation: wd-dash 1.2s linear infinite;
+.wd-sql .p,
+.wd-sql .n {
+  color: #8a8b93;
 }
 
-@keyframes wd-dash {
+.wd-sql .q2 {
+  margin-bottom: 0.5em;
+}
+
+.wd-sql .n {
+  margin-top: 0.3em;
+}
+
+.wd-sql .r {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.2em 1ch;
+  padding: 0.3em 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wd-sql .r b {
+  font-weight: 400;
+  text-align: right;
+  color: #fff;
+}
+
+/* The bar: full width is the biggest result. */
+.wd-sql .r i {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 1.2em;
+}
+
+.wd-sql .r i::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #7484ff;
+  transform-origin: left;
+}
+
+.wd-sql .r1 i::before {
+  width: 100%;
+}
+
+.wd-sql .r2 i::before {
+  width: 82%;
+}
+
+.wd-sql .r em {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 0.85em;
+  color: #0b0b0c;
+  white-space: nowrap;
+}
+
+.wd-sql .r2 em {
+  right: calc(18% + 0.8ch);
+}
+
+/* The goal: a white tick at 8,000 / 56,000 of the bar. */
+.wd-sql .goal {
+  left: calc(14.3% + 0.8ch);
+}
+
+.wd-sql .r1 i::after {
+  content: '';
+  position: absolute;
+  left: 14.3%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #fff;
+}
+
+/* On hover (mouse only), the query types in and the result draws. */
+@media (hover: hover) and (pointer: fine) and (min-width: 861px) {
+  .wd-sql .q1,
+  .wd-sql .q2 {
+    width: 0;
+  }
+  .wd-sql .r,
+  .wd-sql .n {
+    opacity: 0;
+  }
+  .wd-sql .r i::before {
+    transform: scaleX(0);
+  }
+  .wd-row:hover .wd-sql .q1,
+  .wd-row:focus-visible .wd-sql .q1 {
+    animation: wd-type 0.7s steps(30) 0.25s forwards;
+    --n: 30ch;
+  }
+  .wd-row:hover .wd-sql .q2,
+  .wd-row:focus-visible .wd-sql .q2 {
+    animation: wd-type 0.8s steps(36) 1s forwards;
+    --n: 36ch;
+  }
+  .wd-row:hover .wd-sql .r,
+  .wd-row:hover .wd-sql .n,
+  .wd-row:focus-visible .wd-sql .r,
+  .wd-row:focus-visible .wd-sql .n {
+    animation: wd-in 0.3s 1.9s forwards;
+  }
+  .wd-row:hover .wd-sql .r2,
+  .wd-row:focus-visible .wd-sql .r2 {
+    animation-delay: 2.05s;
+  }
+  .wd-row:hover .wd-sql .n,
+  .wd-row:focus-visible .wd-sql .n {
+    animation-delay: 2.9s;
+  }
+  .wd-row:hover .wd-sql .r i::before,
+  .wd-row:focus-visible .wd-sql .r i::before {
+    animation: wd-bar 0.9s var(--ease) 2s forwards;
+  }
+  .wd-row:hover .wd-sql .r2 i::before,
+  .wd-row:focus-visible .wd-sql .r2 i::before {
+    animation-delay: 2.15s;
+  }
+}
+
+@keyframes wd-type {
   to {
-    stroke-dashoffset: -18;
+    width: var(--n);
+  }
+}
+
+@keyframes wd-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wd-bar {
+  to {
+    transform: scaleX(1);
   }
 }
 
