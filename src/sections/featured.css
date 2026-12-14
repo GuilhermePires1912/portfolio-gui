@@ -1,88 +1,167 @@
-.ft-lead {
+/* How every launch is run: Gui's role, then the fronts. */
+.ft-how {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(22px, 4vw, 64px);
-  align-items: start;
-  padding-bottom: clamp(40px, 6vh, 72px);
-  border-bottom: 1px solid var(--line);
-}
-
-.ft-lead .ft-kv {
-  aspect-ratio: 4 / 3;
-}
-
-.ft-lead h3,
-.ft-card h3 {
-  margin: 0 0 6px;
-  font: 400 clamp(24px, 2.6vw, 38px) / 1.1 var(--disp);
-  letter-spacing: -0.01em;
-}
-
-.ft-card h3 {
-  font-size: clamp(19px, 1.7vw, 24px);
-  margin-top: 18px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(20px, 4vw, 64px);
+  padding: clamp(24px, 4vh, 40px) 0 clamp(40px, 6vh, 64px);
+  border-top: 1px solid var(--ink);
 }
 
 .ft-role {
-  margin: 0 0 14px;
-  font: 14px/1.5 var(--mono);
-  color: var(--acc);
+  margin: 0;
+  font: 500 clamp(19px, 1.7vw, 24px) / 1.35 var(--sans);
+  max-width: 30ch;
 }
 
-.ft-body > p,
-.ft-card > p {
-  margin: 0 0 14px;
-  max-width: 52ch;
+.ft-fronts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(16px, 2.4vw, 32px);
 }
 
-.ft-list {
-  margin: 0 0 18px;
-  padding: 0;
-  list-style: none;
+.ft-fronts > div {
+  padding: 12px 0 16px;
   border-top: 1px solid var(--line);
 }
 
-.ft-list li {
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
+.ft-fronts dt {
+  font: 13px var(--mono);
+  color: var(--acc);
+  margin-bottom: 6px;
 }
 
-.ft-result {
+.ft-fronts dd {
+  margin: 0;
+  font-size: 15px;
   color: var(--mute);
-  font-size: 15px;
 }
 
+/* Four posters. */
 .ft-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 44px);
-  padding-top: clamp(40px, 6vh, 72px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 36px);
 }
 
-.ft-lead:hover .kv img,
+.ft-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 0;
+}
+
+.ft-card .ft-kv {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+.ft-card .kv img {
+  object-position: top;
+  transition: transform 1.1s var(--ease);
+}
+
 .ft-card:hover .kv img {
   transform: scale(1.04);
 }
 
-.ft-lead:hover .kv-ph,
-.ft-card:hover .kv-ph {
-  background-size: 10px 10px;
+.ft-name {
+  margin: 16px 0 6px;
+  font: 400 clamp(17px, 1.5vw, 22px) / 1.2 var(--disp);
+  transition: color 0.25s;
 }
 
-@media (max-width: 960px) {
-  .ft-lead {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ft-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.ft-card:hover .ft-name {
+  color: var(--acc);
 }
 
-.ft-trailer {
-  display: inline-block;
-  margin-top: 10px;
+.ft-result {
+  font-size: 15px;
+  color: var(--mute);
+  margin-bottom: 10px;
+}
+
+.ft-open {
+  margin-top: auto;
   font: 13px var(--mono);
   color: var(--acc);
-  border-bottom: 1px solid currentColor;
+}
+
+/* Detail dialog: trailer next to the vertical teaser. */
+.ft-notes {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 64ch;
+}
+
+.ft-notes li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.ft-media {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 24px;
+}
+
+.ft-media figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.ft-media figure:first-child {
+  flex: 1 1 auto;
+}
+
+.ft-media figure + figure {
+  flex: none;
+}
+
+.ft-media figcaption {
+  font: 12px var(--mono);
+  color: var(--mute);
+  margin-top: 6px;
+}
+
+.ft-v {
+  display: block;
+  background: #000;
+}
+
+.ft-v-wide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.ft-v-tall {
+  height: min(440px, 62vh);
+  width: auto;
+  aspect-ratio: 9 / 16;
+}
+
+@media (max-width: 1080px) {
+  .ft-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ft-how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ft-fronts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ft-media {
+    flex-direction: column;
+  }
+  .ft-v-tall {
+    height: auto;
+    width: min(100%, 320px);
+  }
 }

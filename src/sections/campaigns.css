@@ -189,7 +189,8 @@
   background: #000;
 }
 
-.cp-trailer iframe {
+.cp-trailer iframe,
+.cp-trailer video {
   position: absolute;
   inset: 0;
   width: 100%;
