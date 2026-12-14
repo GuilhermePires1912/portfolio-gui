@@ -12,6 +12,8 @@
   width: 100%;
   z-index: 30;
   pointer-events: none;
+  /* Labels and code never widen the page (on phones that zooms the whole site out). */
+  overflow: hidden;
   color: #fff;
   background-color: var(--bp);
   background-image: linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
@@ -35,6 +37,9 @@
   color: var(--bp);
   padding: 0 6px;
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .lx-bx i {
