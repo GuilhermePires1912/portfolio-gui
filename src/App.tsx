@@ -1,58 +1,40 @@
-import React from 'react';
-import { useTranslation } from './hooks/useTranslation';
-import { useModal } from './hooks/useModal';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { WorkSection } from './components/WorkSection';
-import { DevSection } from './components/DevSection';
-import { AboutSection } from './components/AboutSection';
-import { ExperienceSection } from './components/ExperienceSection';
-import { ContactSection } from './components/ContactSection';
-import { ProjectModal } from './components/ProjectModal';
-import { advertisingProjects } from './data/advertisingProjects';
-import { devProjects } from './data/devProjects';
-import './styles.css';
+import { LangProvider } from './i18n';
+import { ThemeProvider } from './theme';
+import { LensProvider } from './lens/Lens';
+import { Header } from './components/site/Header';
+import { Hero } from './sections/Hero';
+import { WhatIDo } from './sections/WhatIDo';
+import { Featured } from './sections/Featured';
+import { Campaigns } from './sections/Campaigns';
+import { Products } from './sections/Products';
+import { Career } from './sections/Career';
+import { Recognition } from './sections/Recognition';
+import { Contact } from './sections/Contact';
+import './styles/tokens.css';
+import './styles/base.css';
 
-const App: React.FC = () => {
-  const { language, t, toggleLanguage } = useTranslation();
-  const { activeProject, openModal, closeModal } = useModal();
-
+/**
+ * Page order is fixed here once. Each section owns its file, styles and
+ * content, so the section PRs can be built and merged in any order.
+ */
+export default function App() {
   return (
-    <>
-      <Header
-        t={t}
-        language={language}
-        toggleLanguage={toggleLanguage}
-      />
-
-      <main>
-        <Hero t={t} />
-        <AboutSection t={t} language={language} />
-        <WorkSection
-          projects={advertisingProjects}
-          t={t}
-          language={language}
-          onOpenProject={openModal}
-        />
-        <DevSection
-          projects={devProjects}
-          t={t}
-          language={language}
-        />
-        <ExperienceSection t={t} language={language} />
-        <ContactSection t={t} />
-      </main>
-
-      {activeProject && (
-        <ProjectModal
-          project={activeProject}
-          t={t}
-          language={language}
-          onClose={closeModal}
-        />
-      )}
-    </>
+    <ThemeProvider>
+      <LangProvider>
+        <LensProvider>
+          <Header />
+          <main id="top">
+            <Hero />
+            <WhatIDo />
+            <Featured />
+            <Campaigns />
+            <Products />
+            <Career />
+            <Recognition />
+            <Contact />
+          </main>
+        </LensProvider>
+      </LangProvider>
+    </ThemeProvider>
   );
-};
-
-export default App;
+}

@@ -1,0 +1,29 @@
+/* Design tokens. Light is the default; [data-theme=dark] is the same idea at night. */
+:root {
+  --bg: #f6f7f8;
+  --ink: #0b0b0c;
+  --mute: #6b6c72;
+  --line: #d9dadf;
+  --soft: #eceef1;
+  --acc: #2a3cff;
+  /* Blueprint colour used inside the lens, the same in both themes. */
+  --bp: #2a3cff;
+
+  --disp: 'Michroma', system-ui, sans-serif;
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --mono: 'Fragment Mono', ui-monospace, Menlo, monospace;
+
+  --g: max(4vw, 16px);
+  --max: 1360px;
+  --header: 60px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme='dark'] {
+  --bg: #0b0b0d;
+  --ink: #f1f1ef;
+  --mute: #8e8f96;
+  --line: #25262b;
+  --soft: #16171b;
+  --acc: #7484ff;
+}
