@@ -9,7 +9,7 @@
 
 .ct-mail {
   display: inline-block;
-  font: 400 clamp(22px, 4.6vw, 68px) / 1.05 var(--disp);
+  font: 400 clamp(15px, 4.2vw, 64px) / 1.05 var(--disp);
   letter-spacing: -0.015em;
   overflow-wrap: anywhere;
   margin-bottom: clamp(28px, 5vh, 56px);

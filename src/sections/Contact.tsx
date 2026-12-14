@@ -24,7 +24,8 @@ export function Contact() {
         <Inspect className="ct-spot" code={`<Contact email="${EMAIL}" />`}>
           <div>
             <a className="ct-mail" href={`mailto:${EMAIL}`}>
-              {EMAIL}
+              {EMAIL.split('@')[0]}@<wbr />
+              {EMAIL.split('@')[1]}
             </a>
             <ul className="ct-list">
               <li>
