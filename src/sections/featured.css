@@ -1,0 +1,80 @@
+.ft-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 64px);
+  align-items: start;
+  padding-bottom: clamp(40px, 6vh, 72px);
+  border-bottom: 1px solid var(--line);
+}
+
+.ft-lead .ft-kv {
+  aspect-ratio: 4 / 3;
+}
+
+.ft-lead h3,
+.ft-card h3 {
+  margin: 0 0 6px;
+  font: 400 clamp(24px, 2.6vw, 38px) / 1.1 var(--disp);
+  letter-spacing: -0.01em;
+}
+
+.ft-card h3 {
+  font-size: clamp(19px, 1.7vw, 24px);
+  margin-top: 18px;
+}
+
+.ft-role {
+  margin: 0 0 14px;
+  font: 14px/1.5 var(--mono);
+  color: var(--acc);
+}
+
+.ft-body > p,
+.ft-card > p {
+  margin: 0 0 14px;
+  max-width: 52ch;
+}
+
+.ft-list {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.ft-list li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.ft-result {
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 44px);
+  padding-top: clamp(40px, 6vh, 72px);
+}
+
+.ft-lead:hover .kv img,
+.ft-card:hover .kv img {
+  transform: scale(1.04);
+}
+
+.ft-lead:hover .kv-ph,
+.ft-card:hover .kv-ph {
+  background-size: 10px 10px;
+}
+
+@media (max-width: 960px) {
+  .ft-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ft-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
