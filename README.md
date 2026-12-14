@@ -1,77 +1,53 @@
+# Guilherme Pires — portfolio
+
+Marketing strategist and full-stack developer. This is the source of [guilhermepires.netlify.app](https://guilhermepires.netlify.app/), designed and built from zero.
+
 ## Stack
 
-- React 18 + TypeScript (TSX)
-- Vite
-- CSS Variables (sem dependências de UI)
+React 18, TypeScript (strict), Vite 5 and plain CSS. No UI library.
 
-## Estrutura
-
-```
-src/
-├── components/
-│   ├── Header.tsx        # Navegação fixa com toggle de tema e idioma
-│   ├── Hero.tsx          # Seção principal com nome e estatísticas
-│   ├── WorkSection.tsx   # Grid de vídeos com filtros
-│   ├── VideoCard.tsx     # Card individual com preview GIF no hover
-│   ├── AboutSection.tsx  # Bio, skills, formação e idiomas
-│   ├── ContactSection.tsx
-│   └── Footer.tsx
-├── hooks/
-│   ├── useTranslation.ts # Gerencia PT/EN com localStorage
-│   ├── useTheme.ts       # Gerencia dark/light com localStorage
-│   └── useScrollSpy.ts   # Detecta seção ativa para nav
-├── data/
-│   ├── translations.ts   # Todos os textos em PT e EN
-│   └── videos.ts         # ← EDITE AQUI para adicionar seus vídeos
-├── types/
-│   └── index.ts
-├── styles.css            # Design system completo
-└── App.tsx
-```
-
-## Instalação
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Como adicionar seus vídeos
+`npm run build` typechecks and builds to `dist/`.
 
-Edite o arquivo `src/data/videos.ts`. Para cada vídeo, preencha:
+## How it is organised
 
-```typescript
-{
-  id: '1',                          // ID único
-  titleEn: 'Title in English',
-  titlePt: 'Título em Português',
-  categoryEn: 'trailer',            // 'tv' | 'social' | 'institutional' | 'trailer'
-  categoryPt: 'trailer',
-  thumbnail: 'https://...',         // URL pública da thumbnail (ex: Cloudinary, Drive)
-  gifUrl: 'https://...',            // URL do GIF de preview (opcional)
-  videoUrl: 'https://...',          // Link para o vídeo completo (Vimeo, Drive, etc.)
-  year: 2024,
-  client: 'Globoplay',
-  descriptionEn: 'Short description.',
-  descriptionPt: 'Descrição curta.',
-  featured: true,                   // true = ocupa 2 colunas no grid
-}
+```
+src/
+  App.tsx            providers, header and sections in page order
+  i18n.tsx           EN / PT (opens in English), saved in localStorage
+  theme.tsx          light / dark, saved in localStorage
+  lens/              the X-ray lens: shows the markup under the cursor on marked spots,
+                     and the whole page as a blueprint with "Source"
+  components/site/   header, key visual
+  sections/          one file per section, each with its own CSS and copy
+  content/           shared types and the campaign list
+  styles/            tokens and base styles
+public/img/          WebP images at 800 and 1600 px
+scripts/             image optimisation
 ```
 
-### Opções de hospedagem de thumbnails e GIFs
+### The lens
 
-- **Cloudinary** (recomendado) — grátis, CDN global, aceita conversão de vídeo para GIF
-- **Google Drive** — use o link direto de visualização
-- **Vimeo** — a API do Vimeo retorna thumbnails automaticamente
+Wrap anything in `<Inspect code="…">` to make it a lens spot. With `fit`, the snippet is drawn over the whole element (used on the name); without it, the spot is labelled with the snippet and its children show their own markup.
 
-### Converter clipes para GIF (para preview no hover)
+### Copy
 
-Use [ezgif.com](https://ezgif.com) ou [Cloudinary](https://cloudinary.com) para converter pequenos clipes em GIF otimizado de 3-5 segundos.
+Every string is `{ en, pt }` and goes through `useLang().t()`. Testimonials render only once their real text is added in `src/sections/Recognition.tsx`.
+
+### Images
+
+Originals stay outside the repo. To regenerate the WebP files:
+
+```bash
+npm run images -- "/path/to/originals"
+```
 
 ## Deploy
 
-```bash
-npm run build
-```
-
-A pasta `dist/` pode ser publicada em Vercel, Netlify ou GitHub Pages.
+Netlify builds from `netlify.toml` (`npm run build`, publishes `dist`).
