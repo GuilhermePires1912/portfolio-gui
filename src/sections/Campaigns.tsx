@@ -59,6 +59,25 @@ export function Campaigns() {
             </header>
             <p className="cp-text">{t(open.text)}</p>
 
+            {open.trailer && (
+              <>
+                <h4>{t({ en: 'Trailer', pt: 'Trailer' })}</h4>
+                <div className="cp-trailer">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${open.trailer.youtube}`}
+                    title={`${open.title} trailer`}
+                    loading="lazy"
+                    allow="encrypted-media; picture-in-picture; fullscreen"
+                    allowFullScreen
+                  />
+                </div>
+                <p className="cp-src">
+                  {t({ en: 'Official upload on YouTube, ', pt: 'Publicação oficial no YouTube, ' })}
+                  {open.trailer.source}
+                </p>
+              </>
+            )}
+
             {open.videos.length > 0 && (
               <>
                 <h4>{t({ en: 'Cuts', pt: 'Cortes' })}</h4>

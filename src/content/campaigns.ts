@@ -13,15 +13,16 @@ export type Campaign = {
   /** Large images for the detail view (1600 px). */
   gallery: string[];
   videos: Video[];
+  /** Official trailer on YouTube: the video id and where it is published. */
+  trailer?: { youtube: string; source: string };
   extra?: { title: L; text: L; images: string[] };
 };
 
 const img = (name: string, w: 800 | 1600 = 1600) => `/img/${name}-${w}.webp`;
 
 /**
- * Videos are on files.catbox.moe (permanent). The principal trailers of
- * Turma da Mônica, A Divisão and Raul Seixas were on a temporary host that
- * expired; they come back with the trailers PR.
+ * Cuts are on files.catbox.moe. The principal trailers, once on a temporary
+ * host that expired, now point to their official YouTube uploads.
  */
 export const campaigns: Campaign[] = [
   {
@@ -34,6 +35,7 @@ export const campaigns: Campaign[] = [
       pt: 'Campanha da série original Globoplay, com trailers, cortes para social e o VLT do Rio tematizado. Premiada em Copywriting e Sound Design no G.E.M.A. Awards Latin America.',
     },
     thumb: img('monica-kv-horiz', 800),
+    trailer: { youtube: 'KZEO3WTMMPM', source: 'Globoplay' },
     gallery: [img('monica-kv-horiz'), img('monica-kv-vert')],
     videos: [
       { src: 'https://files.catbox.moe/yei1ad.mp4', label: 'Social 1' },
@@ -107,6 +109,7 @@ export const campaigns: Campaign[] = [
       pt: 'Série policial: teasers com conceitos matemáticos para social e o trailer de lançamento.',
     },
     thumb: img('a-divisao-kv-horiz', 800),
+    trailer: { youtube: 'FFlzHY05v4Y', source: 'Globoplay' },
     gallery: [img('a-divisao-kv-horiz'), img('a-divisao-kv-vert')],
     videos: [
       { src: 'https://files.catbox.moe/59bhph.mp4', label: 'Multiplication' },
@@ -142,6 +145,7 @@ export const campaigns: Campaign[] = [
       pt: 'Especial musical: trailer para telão, versões de 60s para TV e social, e cortes verticais.',
     },
     thumb: img('raul-kv', 800),
+    trailer: { youtube: 'j2LPE5paeK8', source: 'Billboard Brasil' },
     gallery: [img('raul-kv'), img('raul-kv-noite'), img('raul-kv-dia')],
     videos: [
       { src: 'https://files.catbox.moe/ftybzt.mp4', label: 'Reacts 60s' },
