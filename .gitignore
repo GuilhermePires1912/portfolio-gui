@@ -8,3 +8,7 @@ dist/
 
 # Notas locais para Claude
 _claude/
+
+# Local tooling and logs (not part of the site)
+.claude/
+upload_log.txt

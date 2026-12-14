@@ -1,9 +1,9 @@
 import { AdvertisingProject } from '../types';
 
-// Video hosting:
-// - litter.catbox.moe = Litterbox (72h temp) - uploaded 2026-04-14, renew via UPLOAD_VIDEOS.sh
-// - files.catbox.moe  = Catbox permanent (reused from previous work)
-// Principals >200MB were excluded (Catbox limit). Run UPLOAD_VIDEOS.sh when Catbox is back.
+// Video hosting: files.catbox.moe (permanent). Re-uploaded 2026-07-12 via UPLOAD_VIDEOS.sh.
+// PENDING: 4 principal trailers exceed Catbox's 200MB limit and still need a host
+// (Os Outros 326MB, Turma da Monica 245MB, A Divisão 238MB, Raul Seixas 494MB) -
+// user will provide those URLs separately.
 
 export const advertisingProjects: AdvertisingProject[] = [
   {
@@ -30,12 +30,12 @@ export const advertisingProjects: AdvertisingProject[] = [
       '/images/osoutros-grupo-05_120x68cm.jpg',
       '/images/osoutros-grupo-06_120x68cm.jpg',
     ],
-    principalVideos: ['https://litter.catbox.moe/8joq9h.mp4'], // OS OUTROS T3 TRAILER 120s
+    principalVideos: ['https://litter.catbox.moe/8joq9h.mp4'], // PENDING: OS OUTROS T3 TRAILER 120s (326MB, exceeds Catbox limit)
     socialVideos: [
-      'https://litter.catbox.moe/1xd7pq.mp4', // Salutos Esteves TikTok 15s
-      'https://litter.catbox.moe/sgn06g.mp4', // TikTok POV 9x16
-      'https://litter.catbox.moe/jfre0l.mp4', // Teaser 1 Social 9x16
-      'https://litter.catbox.moe/qxf63k.mp4', // OOT3 Portrait
+      'https://files.catbox.moe/hxww2d.mp4', // Salutos Esteves TikTok 15s
+      'https://files.catbox.moe/4xrcuo.mp4', // TikTok POV 9x16
+      'https://files.catbox.moe/soldtb.mp4', // Teaser 1 Social 9x16
+      'https://files.catbox.moe/bvbd1j.mp4', // OOT3 Portrait
     ],
     featured: true,
     specialAction: {
@@ -46,7 +46,7 @@ export const advertisingProjects: AdvertisingProject[] = [
       descriptionEn:
         'Special campaign featuring former Big Brother Brazil contestants for targeted TV and social media activation. The initiative generated over 7M organic views.',
       images: ['/images/osoutros-jonas.jpg'],
-      videos: ['https://litter.catbox.moe/b9jwf1.mp4'], // Ação especial Jonas & Mariane
+      videos: ['https://files.catbox.moe/0rfq78.mp4'], // Ação especial Jonas & Mariane
     },
   },
   {
@@ -69,12 +69,12 @@ export const advertisingProjects: AdvertisingProject[] = [
       '/images/monica-vlt1.jpg',
       '/images/monica-vlt2.jpg',
     ],
-    principalVideos: ['https://litter.catbox.moe/1gs4yf.mp4'], // TURMA DA MONICA ORIGENS 120
+    principalVideos: ['https://litter.catbox.moe/1gs4yf.mp4'], // PENDING: TURMA DA MONICA ORIGENS 120 (245MB, exceeds Catbox limit)
     socialVideos: [
-      'https://litter.catbox.moe/27j8qm.mp4', // Turma da Monica 7
-      'https://litter.catbox.moe/gmvzu8.mp4', // Turma da Monica 70
-      'https://litter.catbox.moe/89thtm.mp4', // Trilha Fun social 16x9
-      'https://litter.catbox.moe/goaj9f.mp4', // Trilha Fun 9x16
+      'https://files.catbox.moe/yei1ad.mp4', // Turma da Monica 7
+      'https://files.catbox.moe/p6phh4.mp4', // Turma da Monica 70
+      'https://files.catbox.moe/5mqjvx.mp4', // Trilha Fun social 16x9
+      'https://files.catbox.moe/k0vo6z.mp4', // Trilha Fun 9x16
     ],
     featured: true,
     vltProject: {
@@ -104,10 +104,10 @@ export const advertisingProjects: AdvertisingProject[] = [
     kvImages: ['/images/vs-kv-horiz.jpg', '/images/vs-kv-vert.jpg'],
     principalVideos: ['https://files.catbox.moe/b4655l.mp4'], // 60s promo (permanente)
     socialVideos: [
-      'https://litter.catbox.moe/6czger.mp4', // VS_JANELA OP2
-      'https://litter.catbox.moe/3yv6jj.mp4', // VS_QUEDA
-      'https://litter.catbox.moe/buy83t.mp4', // VS_BANHEIRO OP2
-      null,
+      'https://files.catbox.moe/4k5dj4.mp4', // VS_JANELA OP2
+      'https://files.catbox.moe/roiw98.mp4', // VS_QUEDA
+      'https://files.catbox.moe/i8vqv8.mp4', // VS_BANHEIRO OP2
+      'https://files.catbox.moe/v0s5v3.mp4', // VS_JANELA
     ],
     featured: false,
   },
@@ -130,9 +130,9 @@ export const advertisingProjects: AdvertisingProject[] = [
       '/images/minhamae-kv.jpg',
       '/images/minhamae-kv2.jpg',
     ],
-    principalVideos: ['https://litter.catbox.moe/mlznxa.mp4'], // GPLAY MMCSP T2 30s
+    principalVideos: ['https://files.catbox.moe/h6j3e1.mp4'], // GPLAY MMCSP T2 30s
     socialVideos: [
-      'https://litter.catbox.moe/nq68bk.mp4', // MMCSP 9x16 vertical
+      'https://files.catbox.moe/f6toh7.mp4', // MMCSP 9x16 vertical
       'https://files.catbox.moe/2rrrol.mp4', // social (permanente)
     ],
     featured: false,
@@ -155,11 +155,11 @@ export const advertisingProjects: AdvertisingProject[] = [
       '/images/a-divisao-kv-horiz.jpg',
       '/images/a-divisao-kv-vert.png',
     ],
-    principalVideos: ['https://litter.catbox.moe/i543bh.mp4'], // A DIVISAO 120
+    principalVideos: ['https://litter.catbox.moe/i543bh.mp4'], // PENDING: A DIVISAO 120 (238MB, exceeds Catbox limit)
     socialVideos: [
-      'https://litter.catbox.moe/7jsdsc.mp4', // MULT 9x16
-      'https://litter.catbox.moe/3k7red.mp4', // SUBT 9x16
-      'https://litter.catbox.moe/3j1jqw.mp4', // SOMA 9x16
+      'https://files.catbox.moe/59bhph.mp4', // MULT 9x16
+      'https://files.catbox.moe/mqy45y.mp4', // SUBT 9x16
+      'https://files.catbox.moe/dkt5kw.mp4', // SOMA 9x16
     ],
     featured: false,
   },
@@ -182,12 +182,12 @@ export const advertisingProjects: AdvertisingProject[] = [
       '/images/cilada-kv2.png',
       '/images/cilada-poster.png',
     ],
-    principalVideos: ['https://litter.catbox.moe/c2e24i.mp4'], // GPLAY CILADA T1 60s
+    principalVideos: ['https://files.catbox.moe/gwk9qj.mp4'], // GPLAY CILADA T1 60s
     socialVideos: [
-      'https://litter.catbox.moe/miypa9.mp4', // Bruno Cenas 9x16
-      'https://litter.catbox.moe/vp1ehq.mp4', // Bruno YouTube Bumper
-      'https://litter.catbox.moe/b0fjq0.mp4', // Bruno Pai Feed 9x16
-      null,
+      'https://files.catbox.moe/aezc1f.mp4', // Bruno Cenas 9x16
+      'https://files.catbox.moe/h3ziut.mp4', // Bruno YouTube Bumper
+      'https://files.catbox.moe/x8f7g1.mp4', // Bruno Pai Feed 9x16
+      'https://files.catbox.moe/ph9qxx.mp4', // Bruno Trueview
     ],
     featured: false,
   },
@@ -210,11 +210,10 @@ export const advertisingProjects: AdvertisingProject[] = [
       '/images/raul-kv-noite.jpg',
       '/images/raul-kv-dia.jpg',
     ],
-    principalVideos: ['https://litter.catbox.moe/t3tqsb.mp4'], // TRAILER RAUL 3MIN TELÃO
+    principalVideos: ['https://litter.catbox.moe/t3tqsb.mp4'], // PENDING: TRAILER RAUL 3MIN TELÃO (494MB, exceeds Catbox limit)
     socialVideos: [
-      'https://litter.catbox.moe/qn9gak.mp4', // Raul Reacts 60s
-      'https://files.catbox.moe/ftybzt.mp4', // Raul social (permanente)
-      'https://litter.catbox.moe/gt5kdm.mp4', // 30s 9x16
+      'https://files.catbox.moe/ftybzt.mp4', // Raul Reacts 60s (permanente)
+      'https://files.catbox.moe/0kv6wk.mp4', // 30s 9x16
     ],
     featured: false,
   },

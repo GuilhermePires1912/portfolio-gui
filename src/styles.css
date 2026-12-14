@@ -17,6 +17,7 @@
 :root {
   /* Fonts */
   --font-display: 'Syne', system-ui, sans-serif;
+  --font-name: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-mono: 'Space Mono', 'Courier New', Courier, monospace;
   --font-body: 'Inter', system-ui, sans-serif;
 
@@ -330,11 +331,11 @@ section {
 }
 
 .hero-name {
-  font-family: var(--font-display);
+  font-family: var(--font-name);
   font-size: clamp(3.8rem, 8vw, 8rem);
   font-weight: 800;
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   margin-bottom: 24px;
 }
 
