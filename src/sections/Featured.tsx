@@ -12,6 +12,8 @@ type Case = {
   text: L;
   delivered?: L[];
   result?: L;
+  /** Official trailer on YouTube (video id). */
+  trailer?: string;
 };
 
 const cases: Case[] = [
@@ -50,6 +52,7 @@ const cases: Case[] = [
     id: 'os-outros',
     title: 'Os Outros',
     kv: '/img/osoutros-trio-03_120x68cm-800.webp',
+    trailer: 'bfS1UtfC_Q0',
     text: {
       en: 'Third season: trailers, social cuts and a special activation with former Big Brother Brasil contestants that reached 7M+ organic views.',
       pt: 'Terceira temporada: trailers, cortes para social e uma ação especial com ex-BBBs que passou de 7 milhões de views orgânicos.',
@@ -103,6 +106,11 @@ export function Featured() {
               {c.role && <p className="ft-role">{t(c.role)}</p>}
               <p>{t(c.text)}</p>
               {c.result && <p className="ft-result">{t(c.result)}</p>}
+              {c.trailer && (
+                <a className="ft-trailer" href={`https://www.youtube.com/watch?v=${c.trailer}`} target="_blank" rel="noreferrer">
+                  {t({ en: 'Watch the trailer', pt: 'Ver o trailer' })} ↗
+                </a>
+              )}
             </article>
           ))}
         </div>
