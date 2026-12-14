@@ -179,15 +179,6 @@ export function Hero() {
             pt: 'Estrategista de marketing e desenvolvedor full-stack.',
           })}
         </p>
-        <p className="hero-intro">
-          {t({ en: 'I bring strategy, creative, data and code together: ', pt: 'Junto estratégia, criação, dados e código: ' })}
-          <b>
-            {t({
-              en: "I shape the campaign, lead the team, read the numbers and, when it's needed, build the tool.",
-              pt: 'penso a campanha, lidero o time, leio os números e, quando precisa, construo a ferramenta.',
-            })}
-          </b>
-        </p>
         <p className="hero-hint">
           {t({ en: 'Hover the name to see its code.', pt: 'Passe o cursor no nome para ver o código.' })}
         </p>
