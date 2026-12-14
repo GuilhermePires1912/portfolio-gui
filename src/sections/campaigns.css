@@ -1,0 +1,183 @@
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 36px) clamp(18px, 2.4vw, 36px);
+}
+
+.cp-card {
+  position: relative;
+  display: block;
+  text-align: left;
+  padding: 0;
+}
+
+.cp-card .kv img {
+  transition: transform 1s var(--ease);
+}
+
+.cp-card:hover .kv img {
+  transform: scale(1.05);
+}
+
+.cp-meta {
+  display: block;
+  padding: 14px 32px 0 0;
+}
+
+.cp-title {
+  display: block;
+  font: 400 clamp(16px, 1.4vw, 20px) / 1.25 var(--disp);
+  transition: color 0.25s;
+}
+
+.cp-card:hover .cp-title {
+  color: var(--acc);
+}
+
+.cp-kind {
+  display: block;
+  margin: 4px 0 0;
+  font: 13px/1.5 var(--mono);
+  color: var(--mute);
+}
+
+.cp-arrow {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  font-size: 18px;
+  transition: transform 0.35s var(--ease), color 0.25s;
+}
+
+.cp-card:hover .cp-arrow {
+  transform: translate(3px, -3px);
+  color: var(--acc);
+}
+
+/* Detail dialog */
+.cp-dlg {
+  width: min(1100px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.cp-dlg::backdrop {
+  background: rgba(8, 8, 12, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.cp-detail {
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.cp-dh {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.cp-dh h3 {
+  margin: 0;
+  font: 400 clamp(22px, 2.6vw, 36px) / 1.1 var(--disp);
+}
+
+.cp-close {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  font: 13px var(--mono);
+}
+
+.cp-close:hover {
+  border-color: var(--ink);
+}
+
+.cp-text {
+  max-width: 64ch;
+  margin: 0 0 8px;
+}
+
+.cp-detail h4 {
+  margin: 28px 0 12px;
+  font: 500 13px var(--mono);
+  color: var(--mute);
+}
+
+.cp-videos {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+
+.cp-videos figure {
+  margin: 0;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.cp-videos video {
+  height: min(420px, 60vh);
+  width: auto;
+  max-width: 80vw;
+  background: #000;
+}
+
+.cp-videos figcaption {
+  font: 12px var(--mono);
+  color: var(--mute);
+  margin-top: 6px;
+}
+
+.cp-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.cp-gallery img {
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  background: var(--soft);
+}
+
+@media (max-width: 960px) {
+  .cp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A cut whose host does not answer collapses to a short note. */
+.cp-vfail {
+  display: none;
+  margin: 0;
+  font: 12px var(--mono);
+  color: var(--mute);
+}
+
+.cp-videos figure[data-failed] video,
+.cp-videos figure[data-failed] figcaption {
+  display: none;
+}
+
+.cp-videos figure[data-failed] .cp-vfail {
+  display: block;
+}
+
+.cp-videos:not(:has(figure:not([data-failed]))) {
+  display: block;
+}
