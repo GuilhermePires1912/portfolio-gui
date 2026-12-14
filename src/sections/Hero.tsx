@@ -166,7 +166,7 @@ export function Hero() {
         <span>Rio de Janeiro, Brazil</span>
         <span>{t({ en: 'Open to remote work', pt: 'Aberto a trabalho remoto' })}</span>
       </div>
-      <Inspect className="hero-mid" code={'<h1>GUILHERME\nPIRES</h1>'}>
+      <Inspect className="hero-mid" code={'<h1>GUILHERME\nPIRES</h1>'} fit>
         <h1 className="hero-name" ref={nameRef}>
           <span>GUILHERME</span>
           <span>PIRES</span>
