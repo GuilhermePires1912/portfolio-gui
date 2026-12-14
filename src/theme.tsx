@@ -6,7 +6,7 @@ type ThemeCtx = { theme: Theme; toggle: () => void };
 const Ctx = createContext<ThemeCtx | null>(null);
 const KEY = 'gp-theme';
 
-/** Light is the default on purpose: the site is meant to read clean on first visit. */
+/** Dark is the default; a visitor's own choice is kept in localStorage. */
 function initial(): Theme {
   try {
     const saved = localStorage.getItem(KEY);
@@ -14,7 +14,7 @@ function initial(): Theme {
   } catch {
     /* ignore */
   }
-  return 'light';
+  return 'dark';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

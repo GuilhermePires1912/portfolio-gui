@@ -46,7 +46,7 @@
 
 .hero-bot {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(18px, 3vw, 48px);
   align-items: end;
 }
@@ -55,17 +55,6 @@
   margin: 0;
   font: 500 clamp(20px, 2.2vw, 30px) / 1.2 var(--sans);
   max-width: 20ch;
-}
-
-.hero-intro {
-  margin: 0;
-  color: var(--mute);
-  max-width: 44ch;
-}
-
-.hero-intro b {
-  color: var(--ink);
-  font-weight: 500;
 }
 
 .hero-hint {
