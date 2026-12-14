@@ -1,0 +1,102 @@
+@property --r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* The blueprint layer: the page drawn as its own code, clipped to the lens. */
+.lx-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 30;
+  pointer-events: none;
+  color: #fff;
+  background-color: var(--bp);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+  clip-path: circle(var(--r) at var(--px, -999px) var(--py, -999px));
+  transition: --r 0.45s var(--ease);
+}
+
+.lx-bx {
+  position: absolute;
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+}
+
+.lx-bx b {
+  position: absolute;
+  left: -1px;
+  top: -19px;
+  font: 400 11px/18px var(--mono);
+  background: #fff;
+  color: var(--bp);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.lx-bx i {
+  position: absolute;
+  right: 0;
+  top: -17px;
+  font: 400 10px var(--mono);
+  font-style: normal;
+  opacity: 0.75;
+}
+
+.lx-bx code {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  padding: 2px 4px;
+  font-family: var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  opacity: 0.92;
+}
+
+.lx-dot,
+.lx-chip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 31;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.lx-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.lx-chip {
+  font: 11px var(--mono);
+  color: var(--bp);
+  background: #fff;
+  border: 1px solid var(--bp);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+body.lx-on .lx-dot,
+body.lx-on .lx-chip {
+  opacity: 1;
+}
+
+@media (pointer: fine) {
+  body.lx-on [data-inspect],
+  body.lx-on [data-inspect] * {
+    cursor: none;
+  }
+}
+
+body.lx-hold {
+  user-select: none;
+}
