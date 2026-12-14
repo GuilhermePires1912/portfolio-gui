@@ -1,0 +1,87 @@
+.hd {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: var(--header);
+  padding: 0 var(--g);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.hd-me {
+  font: 13px var(--disp);
+  letter-spacing: 0.02em;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.hd-nav {
+  display: flex;
+  gap: 26px;
+  font-size: 15px;
+}
+
+.hd-nav a {
+  color: var(--mute);
+  transition: color 0.2s;
+}
+
+.hd-nav a:hover {
+  color: var(--ink);
+}
+
+.hd-tools {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.hd-tools button {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  font: 13px var(--mono);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.hd-tools button:hover {
+  border-color: var(--ink);
+}
+
+.hd-tools button[aria-pressed='true'] {
+  background: var(--bp);
+  border-color: var(--bp);
+  color: #fff;
+}
+
+/* Small hint under the language switch, shown only in the English version. */
+.hd-note {
+  position: absolute;
+  right: var(--g);
+  top: calc(100% + 6px);
+  margin: 0;
+  font: 12px var(--sans);
+  color: var(--mute);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .hd {
+    gap: 10px;
+  }
+  .hd-nav {
+    display: none;
+  }
+  .hd-tools button {
+    padding: 0 7px;
+  }
+}
