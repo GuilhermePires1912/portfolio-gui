@@ -1,0 +1,93 @@
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 22px var(--g) 36px;
+  overflow: hidden;
+}
+
+.hero-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero > *:not(canvas) {
+  position: relative;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.hero-mid {
+  align-self: center;
+  padding: 4vh 0;
+}
+
+/* Real text keeps the layout; the canvas draws it as points. */
+.hero-name {
+  margin: 0;
+  font: 400 clamp(40px, 10.2vw, 196px) / 1.02 var(--disp);
+  letter-spacing: -0.015em;
+  color: transparent;
+}
+
+.hero-name span {
+  display: block;
+  width: max-content;
+}
+
+.hero-bot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  gap: clamp(18px, 3vw, 48px);
+  align-items: end;
+}
+
+.hero-role {
+  margin: 0;
+  font: 500 clamp(20px, 2.2vw, 30px) / 1.2 var(--sans);
+  max-width: 20ch;
+}
+
+.hero-intro {
+  margin: 0;
+  color: var(--mute);
+  max-width: 44ch;
+}
+
+.hero-intro b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hero-hint {
+  margin: 0;
+  justify-self: end;
+  text-align: right;
+  font: 13px/1.5 var(--mono);
+  color: var(--mute);
+}
+
+@media (pointer: coarse) {
+  .hero-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-bot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-hint {
+    justify-self: start;
+    text-align: left;
+  }
+}
