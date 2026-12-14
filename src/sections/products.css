@@ -1,0 +1,111 @@
+.pd-item {
+  padding: clamp(28px, 4vh, 48px) 0;
+  border-top: 1px solid var(--ink);
+}
+
+.pd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.pd-head h3 {
+  margin: 0;
+  font: 400 clamp(30px, 4.4vw, 64px) / 1 var(--disp);
+  letter-spacing: -0.015em;
+}
+
+.pd-meta {
+  margin: 0;
+  font: 13px/1.5 var(--mono);
+  color: var(--mute);
+}
+
+.pd-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 4vw, 64px);
+}
+
+.pd-pitch {
+  margin: 0;
+  font: 500 clamp(19px, 1.7vw, 24px) / 1.35 var(--sans);
+  max-width: 34ch;
+}
+
+.pd-built {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.pd-built li {
+  padding: 10px 0 10px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  position: relative;
+}
+
+.pd-built li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 19px;
+  width: 7px;
+  height: 7px;
+  background: var(--acc);
+}
+
+.pd-stack {
+  margin: 0 0 8px;
+  font: 13px/1.6 var(--mono);
+  color: var(--mute);
+}
+
+.pd-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.pd-note a {
+  color: var(--acc);
+  border-bottom: 1px solid currentColor;
+}
+
+.pd-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 44px);
+  padding-top: clamp(28px, 4vh, 48px);
+  border-top: 1px solid var(--ink);
+}
+
+.pd-tools .k {
+  display: block;
+  font: 400 clamp(30px, 3.6vw, 48px) / 1 var(--disp);
+  color: var(--acc);
+  margin-bottom: 14px;
+}
+
+.pd-tools h4 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.pd-tools p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .pd-body,
+  .pd-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

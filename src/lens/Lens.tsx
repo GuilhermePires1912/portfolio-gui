@@ -40,14 +40,18 @@ function codeOf(el: HTMLElement) {
 
 function boxHTML(el: HTMLElement) {
   // A spot with a hand-written snippet is measured on its content, not its padding.
-  const target = el.dataset.code && el.firstElementChild ? el.firstElementChild : el;
+  const target = el.dataset.fit !== undefined && el.firstElementChild ? el.firstElementChild : el;
   const r = target.getBoundingClientRect();
   if (!r.width || !r.height) return '';
   const fs = parseFloat(getComputedStyle(target).fontSize) || 16;
-  const code = codeOf(el);
+  // A spot that wraps a whole block (not "fit") is labelled with its snippet
+  // on one line, and its children show their own markup.
+  const wraps = el.dataset.code !== undefined && el.dataset.fit === undefined;
+  const label = wraps ? el.dataset.code!.replace(/\s+/g, ' ').replace(/\s*\/>$/, ' />') : tagOf(el);
+  const code = wraps ? '' : codeOf(el);
   let f = Math.min(24, Math.max(11, fs * 0.82));
   let lh = f * 1.5;
-  if (el.dataset.code) {
+  if (el.dataset.fit !== undefined) {
     // A hand-written snippet (like the name): size it to span the element.
     const lines = code.split('\n');
     const longest = Math.max(...lines.map((l) => l.length));
@@ -56,7 +60,7 @@ function boxHTML(el: HTMLElement) {
   }
   return (
     `<div class="lx-bx" style="left:${r.left + scrollX}px;top:${r.top + scrollY}px;width:${r.width}px;height:${r.height}px">` +
-    `<b>${esc(tagOf(el))}</b><i>${Math.round(r.width)}×${Math.round(r.height)}</i>` +
+    `<b>${esc(label)}</b><i>${Math.round(r.width)}×${Math.round(r.height)}</i>` +
     `<code style="font-size:${f}px;line-height:${lh}px">${esc(code)}</code></div>`
   );
 }
@@ -89,7 +93,7 @@ export function LensProvider({ children }: { children: ReactNode }) {
       const keep = els.filter((e) => {
         if (e.matches(SPOT)) return true;
         // A spot with its own snippet already shows its content as code.
-        if (e.closest<HTMLElement>(SPOT)?.dataset.code) return false;
+        if (e.closest<HTMLElement>(SPOT)?.dataset.fit !== undefined) return false;
         return srcRef.current || e.matches('h1,h2,h3,h4,p,img,figure,li,a,span.k,pre');
       });
       xr.innerHTML = keep.map(boxHTML).join('');
@@ -197,12 +201,14 @@ type InspectProps = {
   /** The code shown inside the lens for this spot. Defaults to the element's own markup. */
   code?: string;
   className?: string;
+  /** Draw the snippet over the whole spot, sized to span it (for a single big element, like the name). */
+  fit?: boolean;
 };
 
 /** Marks one of the few spots where the cursor turns into the lens. */
-export function Inspect({ children, code, className }: InspectProps) {
+export function Inspect({ children, code, className, fit }: InspectProps) {
   return (
-    <div className={className} data-inspect="" data-code={code}>
+    <div className={className} data-inspect="" data-code={code} data-fit={fit ? '' : undefined}>
       {children}
     </div>
   );
