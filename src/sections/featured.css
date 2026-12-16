@@ -89,17 +89,35 @@
 }
 
 /* Detail dialog: trailer next to the vertical teaser. */
-.ft-notes {
+.ft-deliv {
   margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  max-width: 64ch;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
 }
 
-.ft-notes li {
-  padding: 6px 0;
+.ft-deliv > div {
+  display: grid;
+  grid-template-columns: 11ch minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
   border-top: 1px solid var(--line);
+}
+
+.ft-deliv dt {
+  font: 13px/1.6 var(--mono);
+  color: var(--acc);
+}
+
+.ft-deliv dd {
+  margin: 0;
   font-size: 15px;
+}
+
+@media (max-width: 720px) {
+  .ft-deliv {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .ft-media {

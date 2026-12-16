@@ -6,8 +6,8 @@ import './featured.css';
 
 /** What every launch Gui runs includes, in his words. */
 const role: L = {
-  en: 'On every launch I lead the squad, set the communication strategy for each front and write the campaign concept and tagline.',
-  pt: 'Em todo lançamento eu lidero o squad, defino a estratégia de comunicação de cada frente e escrevo o conceito e a tagline da campanha.',
+  en: 'On every launch I lead the squad, set the communication strategy for each front and write the campaign concept and tagline. Every piece goes through my approval.',
+  pt: 'Em todo lançamento eu lidero o squad, defino a estratégia de comunicação de cada frente e escrevo o conceito e a tagline da campanha. Toda peça passa pela minha aprovação.',
 };
 
 const fronts: { name: L; text: L }[] = [
@@ -24,7 +24,10 @@ const fronts: { name: L; text: L }[] = [
   },
   {
     name: { en: 'Paid media', pt: 'Mídia paga' },
-    text: { en: 'Always split into awareness, consideration and performance.', pt: 'Sempre separada em awareness, consideração e performance.' },
+    text: {
+      en: 'Awareness, consideration and performance, in static and video: Meta, TikTok, Google and YouTube, Kwai, connected TVs, programmatic and Globo’s own formats.',
+      pt: 'Awareness, consideração e performance, em estático e vídeo: Meta, TikTok, Google e YouTube, Kwai, smart TVs, programática e formatos da própria Globo.',
+    },
   },
   {
     name: { en: 'CRM', pt: 'CRM' },
@@ -52,13 +55,23 @@ type Case = {
   kv: string;
   line: L;
   result?: L;
-  notes?: L[];
+  /** What went out on each front, counted from the delivery sheets. */
+  delivered?: [front: L, what: L][];
   trailer?: Clip;
   teaser?: Clip;
   /** Official trailer on YouTube, when there is no file of our own. */
   youtube?: string;
   images?: { src: string; alt: L }[];
 };
+
+const F = {
+  tv: { en: 'TV', pt: 'TV' },
+  social: { en: 'Social', pt: 'Social' },
+  paid: { en: 'Paid media', pt: 'Mídia paga' },
+  crm: { en: 'CRM', pt: 'CRM' },
+  ooh: { en: 'OOH', pt: 'OOH' },
+  special: { en: 'Specials', pt: 'Especiais' },
+} satisfies Record<string, L>;
 
 const vid = (name: string, label: L): Clip => ({ src: `/video/${name}.mp4`, poster: `/video/${name}-poster.webp`, label });
 const TRAILER: L = { en: 'Trailer', pt: 'Trailer' };
@@ -74,11 +87,13 @@ const cases: Case[] = [
       en: '56,000+ new subscribers against a goal of 8,000. The goal was doubled in less than a week after the premiere.',
       pt: '56 mil+ novos assinantes para uma meta de 8 mil. A meta dobrou em menos de uma semana após a estreia.',
     },
-    notes: [
-      { en: 'The cast posting on their own profiles', pt: 'O elenco postando nos próprios perfis' },
-      { en: 'Push on premiere day and performance media aimed at the target audience', pt: 'Push no dia da estreia e mídia de performance segmentada para o público-alvo' },
-      { en: 'Front page of O Globo', pt: 'Capa do jornal O Globo' },
-      { en: 'Collective and individual KVs', pt: 'KVs coletivos e individuais' },
+    delivered: [
+      [F.tv, { en: 'Teaser and trailer, 30 versions', pt: 'Teaser e trailer, 30 versões' }],
+      [F.social, { en: '21 cast pieces in collab and 9 individual KVs', pt: '21 peças do elenco em collab e 9 KVs individuais' }],
+      [F.paid, { en: '202 performance pieces, static and video', pt: '202 peças de performance, estáticas e em vídeo' }],
+      [F.crm, { en: '24 emails, in-apps and Smart Interventions', pt: '24 e-mails, in-apps e Smart Interventions' }],
+      [F.ooh, { en: '18 animated pieces on buildings, street clocks, bus shelters and newsstands', pt: '18 peças animadas em edifícios, relógios de rua, abrigos e bancas' }],
+      [F.special, { en: 'O Globo front page and product placement', pt: 'Capa do O Globo e merchan' }],
     ],
     trailer: vid('veronika-trailer', TRAILER),
     teaser: vid('veronika-teaser-9x16', TEASER),
@@ -92,6 +107,14 @@ const cases: Case[] = [
       en: '44,000+ new users against a goal of 24,000.',
       pt: '44 mil+ novos usuários para uma meta de 24 mil.',
     },
+    delivered: [
+      [F.tv, { en: 'Teasers and main spot, 90+ versions', pt: 'Teasers e peça principal, 90+ versões' }],
+      [F.social, { en: '19 cast and guest pieces in collab', pt: '19 peças de elenco e convidados em collab' }],
+      [F.paid, { en: '400+ pieces across awareness, consideration and performance, plus Spotify audio', pt: '400+ peças entre awareness, consideração e performance, mais áudio no Spotify' }],
+      [F.crm, { en: '15 emails, in-apps and Smart Interventions', pt: '15 e-mails, in-apps e Smart Interventions' }],
+      [F.ooh, { en: 'Bus shelters, stadium screens and cinemas', pt: 'Abrigos de ônibus, telões de estádio e cinemas' }],
+      [F.special, { en: 'O Globo cover wrap, product placement and the first teasers at CCXP 2025', pt: 'Sobrecapa do O Globo, merchan e os primeiros teasers na CCXP 2025' }],
+    ],
     trailer: vid('jogada-trailer', TRAILER),
     teaser: vid('jogada-teaser-9x16', TEASER),
     images: [
@@ -108,6 +131,14 @@ const cases: Case[] = [
       en: '71,000+ new users since the premiere on November 12.',
       pt: '71 mil+ novos usuários desde a estreia, em 12 de novembro.',
     },
+    delivered: [
+      [F.tv, { en: 'Teaser, trailer and a crossover with Veronika, 32 versions', pt: 'Teaser, trailer e um crossover com Veronika, 32 versões' }],
+      [F.social, { en: '25 cast pieces in collab and 25 individual KVs', pt: '25 peças do elenco em collab e 25 KVs individuais' }],
+      [F.paid, { en: '232 pieces across awareness, consideration and performance', pt: '232 peças entre awareness, consideração e performance' }],
+      [F.crm, { en: '30 emails, in-apps and Smart Interventions', pt: '30 e-mails, in-apps e Smart Interventions' }],
+      [F.ooh, { en: '32 static and animated pieces in the metro, trains and airports', pt: '32 peças estáticas e animadas em metrô, trem e aeroporto' }],
+      [F.special, { en: 'O Globo cover wrap, 6 Uber videos and product placement', pt: 'Sobrecapa do O Globo, 6 vídeos para a Uber e merchan' }],
+    ],
     trailer: vid('arcanjo-trailer', TRAILER),
     teaser: vid('arcanjo-teaser-9x16', TEASER),
   },
@@ -202,12 +233,18 @@ export function Featured() {
               </button>
             </header>
             {open.result && <p className="cp-text">{t(open.result)}</p>}
-            {open.notes && (
-              <ul className="ft-notes">
-                {open.notes.map((n) => (
-                  <li key={n.en}>{t(n)}</li>
-                ))}
-              </ul>
+            {open.delivered && (
+              <>
+                <h4>{t({ en: 'Delivered', pt: 'Entregas' })}</h4>
+                <dl className="ft-deliv">
+                  {open.delivered.map(([front, what]) => (
+                    <div key={front.en}>
+                      <dt>{t(front)}</dt>
+                      <dd>{t(what)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
             )}
 
             {(open.trailer || open.teaser) && (
