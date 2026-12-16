@@ -58,6 +58,19 @@ export function Campaigns() {
               </button>
             </header>
             <p className="cp-text">{t(open.text)}</p>
+            {open.sources && (
+              <p className="cp-src">
+                {t({ en: 'Sources: ', pt: 'Fontes: ' })}
+                {open.sources.map((s, i) => (
+                  <span key={s.href}>
+                    {i > 0 && ', '}
+                    <a href={s.href} target="_blank" rel="noreferrer">
+                      {s.label} ↗
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
 
             {open.trailer && (
               <>

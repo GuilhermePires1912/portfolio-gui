@@ -18,6 +18,8 @@ export type Campaign = {
   /** Official trailer on YouTube: the video id and where it is published. */
   trailer?: { youtube: string; source: string };
   extra?: { title: L; text: L; images: string[] };
+  /** Press coverage backing the numbers in the text. */
+  sources?: { label: string; href: string }[];
 };
 
 const img = (name: string, w: 800 | 1600 = 1600) => `/img/${name}-${w}.webp`;
@@ -60,9 +62,13 @@ export const campaigns: Campaign[] = [
     year: 2026,
     kind: { en: 'Social', pt: 'Social' },
     text: {
-      en: 'The edition with the biggest reach and interactions in the history of the Globoplay Instagram profile.',
-      pt: 'A edição de maior alcance e interações da história do Instagram do Globoplay.',
+      en: 'The edition with the biggest reach and interactions in the history of the Globoplay Instagram profile. The season passed 12 billion views on TV Globo’s social profiles in its first month, and was the most-watched edition ever on Globoplay, with 36% more reach than BBB 25.',
+      pt: 'A edição de maior alcance e interações da história do Instagram do Globoplay. A temporada passou de 12 bilhões de visualizações nas redes da TV Globo no primeiro mês e foi a edição mais consumida da história do Globoplay, com 36% mais alcance que o BBB 25.',
     },
+    sources: [
+      { label: 'Omelete, 25/02/2026', href: 'https://www.omelete.com.br/series-tv/bbb-26-recorde-primeiro-mes-programa' },
+      { label: 'O Povo, 22/04/2026', href: 'https://www.opovo.com.br/divirtase/bbb/2026/04/22/bbb-26-final-lidera-o-x-desde-2020-e-tem-alta-audiencia.html' },
+    ],
     thumb: img('bbb26-kv', 800),
     thumbVertical: true,
     gallery: [img('bbb26-kv')],

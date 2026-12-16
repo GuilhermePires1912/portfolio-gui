@@ -203,3 +203,8 @@
   font: 12px var(--mono);
   color: var(--mute);
 }
+
+.cp-src a {
+  color: var(--acc);
+  border-bottom: 1px solid currentColor;
+}
