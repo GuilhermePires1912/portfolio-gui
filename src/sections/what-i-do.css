@@ -69,11 +69,38 @@
 }
 
 
+/* Terminal-style previews (SQL, deploy log) follow the theme. */
+.wd {
+  --tb: #f0f1f4;
+  --ti: #1d1e22;
+  --tm: #6b6c72;
+  --tstrong: #0b0b0c;
+  --ta: #2a3cff;
+  --ta2: #5a68ff;
+  --tl: rgba(0, 0, 0, 0.1);
+  --tl2: rgba(0, 0, 0, 0.12);
+  --ttrack: rgba(0, 0, 0, 0.06);
+  --tbase: #b8bffd;
+}
+
+[data-theme='dark'] .wd {
+  --tb: #0b0b0c;
+  --ti: #e8e8ea;
+  --tm: #8a8b93;
+  --tstrong: #fff;
+  --ta: #7484ff;
+  --ta2: #b9c0ff;
+  --tl: rgba(255, 255, 255, 0.1);
+  --tl2: rgba(255, 255, 255, 0.12);
+  --ttrack: rgba(255, 255, 255, 0.06);
+  --tbase: #3b4280;
+}
+
 /* Preview revealed top-down on hover. */
 .wd-pv {
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #0b0b0c;
+  background: var(--tb);
   clip-path: inset(0 0 100% 0);
   transition: clip-path 0.55s var(--ease);
 }
@@ -97,19 +124,19 @@
 }
 
 /* CRM: launch results as a query, with a sign-ups / vs goal switch.
-   The preview box is always dark, so colours here are fixed. */
+   Colours come from the theme-aware terminal tokens above. */
 .wd-pv:has(.wd-gc) {
   aspect-ratio: auto;
 }
 
 .wd-gc {
-  --a: #7484ff;
-  --a2: #b9c0ff;
+  --a: var(--ta);
+  --a2: var(--ta2);
   margin: 0;
   padding: clamp(10px, 1.3vw, 16px) clamp(12px, 1.5vw, 18px) clamp(12px, 1.4vw, 16px);
-  color: #e8e8ea;
+  color: var(--ti);
   font: clamp(10px, 0.86vw, 12px) / 1.65 var(--mono);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--tl);
 }
 
 .gc-bar {
@@ -121,7 +148,7 @@
 }
 
 .gc-file {
-  color: #8a8b93;
+  color: var(--tm);
 }
 
 .gc-file::before {
@@ -137,14 +164,14 @@
 
 .gc-tabs {
   display: inline-flex;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--tl2);
   border-radius: 999px;
   padding: 2px;
 }
 
 .gc-tabs button {
   font: inherit;
-  color: #a4a5ad;
+  color: var(--tm);
   background: none;
   border: 0;
   border-radius: 999px;
@@ -155,7 +182,7 @@
 
 .gc-tabs button[aria-pressed='true'] {
   background: var(--a);
-  color: #0b0b0c;
+  color: var(--tb);
 }
 
 .gc-tabs button:focus-visible {
@@ -170,7 +197,7 @@
 }
 
 .gc-q .p {
-  color: #8a8b93;
+  color: var(--tm);
 }
 
 /* Rows sit on a fixed grid and slide to their rank. */
@@ -189,7 +216,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-content: center;
   gap: 0.3em 1ch;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--tl2);
   transform: translateY(calc(var(--i) * 100%));
   transition: transform 0.7s var(--ease), opacity 0.3s;
 }
@@ -210,7 +237,7 @@
 
 .gc-r b {
   font-weight: 400;
-  color: #fff;
+  color: var(--tstrong);
   font-variant-numeric: tabular-nums;
 }
 
@@ -218,7 +245,7 @@
   display: inline;
   font: inherit;
   font-size: 0.85em;
-  color: #8a8b93;
+  color: var(--tm);
 }
 
 /* The bar: dim up to the goal, bright past it, a white tick on the goal. */
@@ -226,7 +253,7 @@
   grid-column: 1 / -1;
   position: relative;
   height: 0.75em;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--ttrack);
 }
 
 .gc-r .fill,
@@ -243,7 +270,7 @@
 
 .gc-r .base {
   width: calc(min(var(--g), var(--w)) * 100%);
-  background: #3b4280;
+  background: var(--tbase);
 }
 
 .gc-r .tick {
@@ -252,7 +279,7 @@
   bottom: -3px;
   left: calc(var(--g) * 100%);
   width: 2px;
-  background: #fff;
+  background: var(--tstrong);
   transition: left 0.85s var(--ease);
 }
 
@@ -264,7 +291,7 @@
 
 .gc-foot {
   margin: 0.9em 0 0;
-  color: #8a8b93;
+  color: var(--tm);
   min-height: 1.65em;
 }
 
@@ -367,14 +394,14 @@
   margin: 0;
   height: 100%;
   padding: 18px 20px;
-  color: #e8e8ea;
+  color: var(--ti);
   font: 12.5px/1.75 var(--mono);
   white-space: pre;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--tl);
 }
 
 .wd-code .lg {
@@ -382,11 +409,11 @@
 }
 
 .wd-code .c {
-  color: #8a8b93;
+  color: var(--tm);
 }
 
 .wd-code .k {
-  color: #9aa5ff;
+  color: var(--ta2);
 }
 
 .wd-code .cur i {
@@ -394,7 +421,7 @@
   width: 0.6em;
   height: 1.1em;
   vertical-align: -0.2em;
-  background: #9aa5ff;
+  background: var(--ta2);
   animation: wd-blink 1s steps(1) infinite;
 }
 

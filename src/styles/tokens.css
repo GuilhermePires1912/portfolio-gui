@@ -1,5 +1,7 @@
 /* Design tokens. Light is the default; [data-theme=dark] is the same idea at night. */
 :root {
+  /* Declared so browsers with automatic dark mode don't repaint the light theme. */
+  color-scheme: light;
   --bg: #f6f7f8;
   --ink: #0b0b0c;
   --mute: #6b6c72;
@@ -20,6 +22,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --bg: #0b0b0d;
   --ink: #f1f1ef;
   --mute: #8e8f96;
