@@ -46,8 +46,6 @@
 
 .hero-bot {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(18px, 3vw, 48px);
   align-items: end;
 }
 
@@ -55,28 +53,4 @@
   margin: 0;
   font: 500 clamp(20px, 2.2vw, 30px) / 1.2 var(--sans);
   max-width: 20ch;
-}
-
-.hero-hint {
-  margin: 0;
-  justify-self: end;
-  text-align: right;
-  font: 13px/1.5 var(--mono);
-  color: var(--mute);
-}
-
-@media (pointer: coarse) {
-  .hero-hint {
-    display: none;
-  }
-}
-
-@media (max-width: 860px) {
-  .hero-bot {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero-hint {
-    justify-self: start;
-    text-align: left;
-  }
 }
