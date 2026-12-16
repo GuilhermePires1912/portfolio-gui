@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useLang } from '../i18n';
 import type { L } from '../content/types';
 import { GoalChart } from './GoalChart';
@@ -42,15 +42,29 @@ const devStack: Layer[] = [
   },
 ];
 
+/** A ship run, from typecheck to live. Lines print in order on hover. */
+const steps: [string, string][] = [
+  ['typecheck', '0 errors'],
+  ['lint', 'clean'],
+  ['tests', '1,150 passed'],
+  ['build', 'dist/ ready'],
+  ['deploy', 'live'],
+];
+
 const code = (
-  <pre className="wd-code" aria-label="Code sketch">
-    <span className="c">// one workspace per company</span>
-    {'\n'}
-    <span className="k">const</span> org = <span className="k">await</span> findByDomain(email)
-    {'\n'}
-    <span className="k">if</span> (!org) <span className="k">return</span> createWorkspace(user)
-    {'\n'}
-    <span className="k">return</span> requestToJoin(org, user)
+  <pre className="wd-code" aria-label="Terminal: npm run ship, with typecheck, lint, tests, build and deploy all passing">
+    <span className="lg" style={{ '--d': 0 } as CSSProperties}>
+      <span className="c">$</span> npm run ship
+    </span>
+    {steps.map(([step, out], i) => (
+      <span className="lg" key={step} style={{ '--d': i + 1 } as CSSProperties}>
+        <span className="k">✓</span> {step.padEnd(11)}
+        <span className="c">{out}</span>
+      </span>
+    ))}
+    <span className="lg cur" style={{ '--d': steps.length + 1 } as CSSProperties}>
+      <span className="c">$</span> <i />
+    </span>
   </pre>
 );
 
