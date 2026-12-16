@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useLang } from '../i18n';
 import type { L } from '../content/types';
+import { GoalChart } from './GoalChart';
 import './what-i-do.css';
 
 /** One layer of the stack: the tools, and what they do in plain words. */
@@ -35,44 +36,6 @@ const devStack: Layer[] = [
     what: { en: 'I build with AI, and for AI assistants', pt: 'Construo com IA, e para assistentes de IA' },
   },
 ];
-
-/** Real results, read like a query on a launches table. Types in on hover. */
-const query = (
-  <div
-    className="wd-sql"
-    role="img"
-    aria-label="Query result. Arcanjo Renegado: 71,000+ signups against a goal of 40,000. Veronika com K: 56,000+ signups against a goal of 8,000. Jogada de Risco: 44,000+ signups against a goal of 24,000."
-  >
-    <p className="q q1">
-      <span className="p">crm=#</span> SELECT campaign, signups
-    </p>
-    <p className="q q2">
-      <span className="p">{'   -#'}</span> FROM launches ORDER BY 2 DESC;
-    </p>
-    <div className="r r0">
-      <span>arcanjo_renegado</span>
-      <b>71,000+</b>
-      <i>
-        <em className="goal">goal 40,000</em>
-      </i>
-    </div>
-    <div className="r r1">
-      <span>veronika_com_k</span>
-      <b>56,000+</b>
-      <i>
-        <em className="goal">goal 8,000</em>
-      </i>
-    </div>
-    <div className="r r2">
-      <span>jogada_de_risco</span>
-      <b>44,000+</b>
-      <i>
-        <em className="goal">goal 24,000</em>
-      </i>
-    </div>
-    <p className="q n">(3 rows)</p>
-  </div>
-);
 
 const code = (
   <pre className="wd-code" aria-label="Code sketch">
@@ -109,7 +72,7 @@ const rows: Row[] = [
       pt: 'Jornadas para cada público, ativo, inativo, abandono de carrinho e ex-assinante, entre e-mail, push, Smart Intervention e destaque premium na plataforma. Segmentação e testes A/B, com CAC, LTV e retenção na mesa toda semana.',
     },
     tools: 'Salesforce, RD Station, SQL, Power BI',
-    preview: query,
+    preview: <GoalChart />,
   },
   {
     title: { en: 'Development', pt: 'Desenvolvimento' },
