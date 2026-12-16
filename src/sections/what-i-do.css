@@ -154,7 +154,11 @@
 }
 
 /* Goals: a white tick on the scale (71,000 = full width).
-   Veronika 8,000 = 11.3%, Jogada de Risco 24,000 = 33.8%. */
+   Arcanjo 40,000 = 56.3%, Veronika 8,000 = 11.3%, Jogada de Risco 24,000 = 33.8%. */
+.wd-sql .r0 {
+  --goal: 56.3%;
+}
+
 .wd-sql .r1 {
   --goal: 11.3%;
 }
@@ -167,8 +171,7 @@
   left: calc(var(--goal) + 0.8ch);
 }
 
-.wd-sql .r1 i::after,
-.wd-sql .r2 i::after {
+.wd-sql .r i::after {
   content: '';
   position: absolute;
   left: var(--goal);

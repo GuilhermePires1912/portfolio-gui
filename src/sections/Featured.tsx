@@ -130,8 +130,8 @@ const cases: Case[] = [
     kv: '/img/arcanjo-kv-800.webp',
     line: { en: 'Launch campaign for the fifth season.', pt: 'Campanha de lançamento da quinta temporada.' },
     result: {
-      en: '71,000+ new users since the premiere on November 12.',
-      pt: '71 mil+ novos usuários desde a estreia, em 12 de novembro.',
+      en: '71,000+ new users against a goal of 40,000, since the premiere on November 12.',
+      pt: '71 mil+ novos usuários para uma meta de 40 mil, desde a estreia, em 12 de novembro.',
     },
     delivered: [
       [F.tv, { en: 'Teaser, trailer and a crossover with Veronika, 32 versions', pt: 'Teaser, trailer e um crossover com Veronika, 32 versões' }],

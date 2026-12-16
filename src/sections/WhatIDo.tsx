@@ -10,7 +10,7 @@ const query = (
   <div
     className="wd-sql"
     role="img"
-    aria-label="Query result. Arcanjo Renegado: 71,000+ signups. Veronika com K: 56,000+ signups against a goal of 8,000. Jogada de Risco: 44,000+ signups against a goal of 24,000."
+    aria-label="Query result. Arcanjo Renegado: 71,000+ signups against a goal of 40,000. Veronika com K: 56,000+ signups against a goal of 8,000. Jogada de Risco: 44,000+ signups against a goal of 24,000."
   >
     <p className="q q1">
       <span className="p">crm=#</span> SELECT campaign, signups
@@ -21,7 +21,9 @@ const query = (
     <div className="r r0">
       <span>arcanjo_renegado</span>
       <b>71,000+</b>
-      <i />
+      <i>
+        <em className="goal">goal 40,000</em>
+      </i>
     </div>
     <div className="r r1">
       <span>veronika_com_k</span>
