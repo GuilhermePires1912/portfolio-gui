@@ -23,7 +23,7 @@ const awards: { prize: L; campaign: string }[] = [
   },
 ];
 
-type Quote = { name: string; title: string; company: string; relation: L; quote: string; href: string };
+type Quote = { name: string; title: string; company: string; relation: L; quote: string; href: string; photo: string };
 
 /**
  * Recommendations from LinkedIn. The person comes first (name, title,
@@ -41,6 +41,7 @@ const quotes: Quote[] = [
     quote:
       "Gui is an absolute legend. […] He truly operated across the entire stack, from the database schema all the way to the UX.",
     href: RECS,
+    photo: "/img/rec-david-noah-320.webp",
   },
   {
     name: "Joyce Prestes",
@@ -49,6 +50,7 @@ const quotes: Quote[] = [
     relation: { en: "Managed Gui directly", pt: "Gestora direta do Gui" },
     quote: "…one of our go-to individuals for sports-related topics.",
     href: RECS,
+    photo: "/img/rec-joyce-prestes-320.webp",
   },
 ];
 
@@ -90,6 +92,7 @@ export function Recommendations() {
           {quotes.map((q) => (
             <figure key={q.name}>
               <figcaption>
+                <img className="rc-photo" src={q.photo} alt={q.name} width={160} height={160} loading="lazy" />
                 <span className="rc-name">{q.name}</span>
                 <span className="rc-title">
                   {q.title} <b>{q.company}</b>

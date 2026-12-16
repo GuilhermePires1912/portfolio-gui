@@ -6,6 +6,8 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Images are cached for a year. To replace one, save it under a NEW file name:
+# browsers that already have the old file never ask for it again.
 [[headers]]
   for = "/img/*"
   [headers.values]
