@@ -1,6 +1,6 @@
 .wd-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 300px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 340px);
   gap: clamp(18px, 3vw, 48px);
   align-items: center;
   padding: clamp(26px, 4vh, 42px) 0;
@@ -90,6 +90,7 @@
 }
 
 .wd-row:hover .wd-pv,
+.wd-row:has(:focus-visible) .wd-pv,
 .wd-row:focus-visible .wd-pv {
   clip-path: inset(0);
 }
@@ -106,177 +107,252 @@
   transform: scale(1);
 }
 
-.wd-pv:has(.wd-sql) {
-  aspect-ratio: 4 / 3;
+/* CRM: launch results as a query, with a sign-ups / vs goal switch.
+   The preview box is always dark, so colours here are fixed. */
+.wd-pv:has(.wd-gc) {
+  aspect-ratio: auto;
 }
 
-.wd-sql {
-  height: 100%;
-  padding: clamp(12px, 1.6vw, 20px);
-  color: #e8e8ea;
-  font: clamp(10px, 0.9vw, 12.5px) / 1.7 var(--mono);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0;
-}
-
-.wd-sql > * {
-  flex-shrink: 0;
-}
-
-.wd-sql .q {
+.wd-gc {
+  --a: #7484ff;
+  --a2: #b9c0ff;
   margin: 0;
-  white-space: pre;
-  overflow: hidden;
+  padding: clamp(10px, 1.3vw, 16px) clamp(12px, 1.5vw, 18px) clamp(12px, 1.4vw, 16px);
+  color: #e8e8ea;
+  font: clamp(10px, 0.86vw, 12px) / 1.65 var(--mono);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.wd-sql .p,
-.wd-sql .n {
+.gc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1ch;
+  margin-bottom: 0.9em;
+}
+
+.gc-file {
   color: #8a8b93;
 }
 
-.wd-sql .q2 {
-  margin-bottom: 0.5em;
+.gc-file::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.8ch;
+  border-radius: 50%;
+  background: var(--a);
+  vertical-align: 0.08em;
 }
 
-.wd-sql .n {
-  margin-top: 0.3em;
+.gc-tabs {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 2px;
 }
 
-.wd-sql .r {
+.gc-tabs button {
+  font: inherit;
+  color: #a4a5ad;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.1em 0.9em;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.gc-tabs button[aria-pressed='true'] {
+  background: var(--a);
+  color: #0b0b0c;
+}
+
+.gc-tabs button:focus-visible {
+  outline: 1px solid var(--a2);
+  outline-offset: 1px;
+}
+
+.gc-q p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.gc-q .p {
+  color: #8a8b93;
+}
+
+/* Rows sit on a fixed grid and slide to their rank. */
+.gc-rows {
+  --h: 3.3em;
+  position: relative;
+  height: calc(var(--rows) * var(--h));
+  margin-top: 0.7em;
+}
+
+.gc-r {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--h);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.2em 1ch;
-  padding: 0.3em 0;
+  align-content: center;
+  gap: 0.3em 1ch;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+  transform: translateY(calc(var(--i) * 100%));
+  transition: transform 0.7s var(--ease), opacity 0.3s;
 }
 
-.wd-sql .r b {
-  font-weight: 400;
+.gc-r.dim {
+  opacity: 0.35;
+}
+
+.gc-r .n {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gc-r .v {
   text-align: right;
-  color: #fff;
-}
-
-/* The bar: full width is the biggest result. */
-.wd-sql .r i {
-  grid-column: 1 / -1;
-  position: relative;
-  height: 1.2em;
-}
-
-.wd-sql .r i::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: #7484ff;
-  transform-origin: left;
-}
-
-.wd-sql .r0 i::before {
-  width: 100%;
-}
-
-.wd-sql .r1 i::before {
-  width: 78.9%;
-}
-
-.wd-sql .r2 i::before {
-  width: 62%;
-}
-
-.wd-sql .r em {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-style: normal;
-  font-size: 0.85em;
-  color: #0b0b0c;
   white-space: nowrap;
 }
 
-/* Goals: a white tick on the scale (71,000 = full width).
-   Arcanjo 40,000 = 56.3%, Veronika 8,000 = 11.3%, Jogada de Risco 24,000 = 33.8%. */
-.wd-sql .r0 {
-  --goal: 56.3%;
+.gc-r b {
+  font-weight: 400;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
 }
 
-.wd-sql .r1 {
-  --goal: 11.3%;
+.gc-r small {
+  display: inline;
+  font: inherit;
+  font-size: 0.85em;
+  color: #8a8b93;
 }
 
-.wd-sql .r2 {
-  --goal: 33.8%;
+/* The bar: dim up to the goal, bright past it, a white tick on the goal. */
+.gc-r .track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 0.75em;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.wd-sql .goal {
-  left: calc(var(--goal) + 0.8ch);
-}
-
-.wd-sql .r i::after {
-  content: '';
+.gc-r .fill,
+.gc-r .base {
   position: absolute;
-  left: var(--goal);
+  inset: 0 auto 0 0;
+  transition: width 0.85s var(--ease);
+}
+
+.gc-r .fill {
+  width: calc(var(--w) * 100%);
+  background: linear-gradient(90deg, var(--a), var(--a2));
+}
+
+.gc-r .base {
+  width: calc(min(var(--g), var(--w)) * 100%);
+  background: #3b4280;
+}
+
+.gc-r .tick {
+  position: absolute;
   top: -3px;
   bottom: -3px;
+  left: calc(var(--g) * 100%);
   width: 2px;
   background: #fff;
+  transition: left 0.85s var(--ease);
 }
 
-/* On hover (mouse only), the query types in and the result draws. */
-@media (hover: hover) and (pointer: fine) and (min-width: 861px) {
-  .wd-sql .q1,
-  .wd-sql .q2 {
-    width: 0;
+.gc-foot {
+  margin: 0.6em 0 0;
+  color: #8a8b93;
+  min-height: 1.65em;
+}
+
+/* Intro (only where the row opens on hover): the query types in, the rows
+   fade up and the bars draw. Touch screens get the same, on scroll. */
+.wd-gc:not(.on) .ty {
+  width: 0;
+}
+
+.wd-gc:not(.on) .gc-r,
+.wd-gc:not(.on) .gc-foot {
+  opacity: 0;
+}
+
+.wd-gc:not(.on) .fill,
+.wd-gc:not(.on) .base {
+  width: 0;
+}
+
+.wd-gc:not(.on) .tick {
+  opacity: 0;
+}
+
+.wd-gc.on .ty {
+  width: 0;
+  animation: wd-type 0.55s steps(30) forwards;
+}
+
+.wd-gc.on .t1 {
+  animation-delay: 0.2s;
+}
+
+.wd-gc.on .t2 {
+  animation-duration: 0.3s;
+  animation-delay: 0.8s;
+}
+
+.wd-gc.on .t3 {
+  animation-delay: 1.1s;
+}
+
+.wd-gc.on .t3.re {
+  animation-delay: 0s;
+}
+
+.wd-gc.on[data-phase='intro'] .gc-r {
+  opacity: 0;
+  animation: wd-in 0.3s calc(1.6s + var(--i) * 0.12s) forwards;
+}
+
+.wd-gc.on[data-phase='intro'] .fill,
+.wd-gc.on[data-phase='intro'] .base,
+.wd-gc.on[data-phase='intro'] .tick {
+  transition-delay: calc(1.7s + var(--i) * 0.12s);
+}
+
+.wd-gc.on[data-phase='intro'] .gc-foot {
+  opacity: 0;
+  animation: wd-in 0.3s 2.3s forwards;
+}
+
+.wd-gc[data-phase='live'] .fill,
+.wd-gc[data-phase='live'] .base,
+.wd-gc[data-phase='live'] .tick {
+  transition-delay: 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-gc .ty,
+  .wd-gc.on .ty {
+    width: auto;
+    animation: none;
   }
-  .wd-sql .r,
-  .wd-sql .n {
-    opacity: 0;
+  .wd-gc .gc-r,
+  .wd-gc .gc-foot,
+  .wd-gc.on[data-phase] .gc-r,
+  .wd-gc.on[data-phase] .gc-foot {
+    opacity: 1;
+    animation: none;
   }
-  .wd-sql .r i::before {
-    transform: scaleX(0);
-  }
-  .wd-row:hover .wd-sql .q1,
-  .wd-row:focus-visible .wd-sql .q1 {
-    animation: wd-type 0.7s steps(30) 0.25s forwards;
-    --n: 30ch;
-  }
-  .wd-row:hover .wd-sql .q2,
-  .wd-row:focus-visible .wd-sql .q2 {
-    animation: wd-type 0.8s steps(36) 1s forwards;
-    --n: 36ch;
-  }
-  .wd-row:hover .wd-sql .r,
-  .wd-row:hover .wd-sql .n,
-  .wd-row:focus-visible .wd-sql .r,
-  .wd-row:focus-visible .wd-sql .n {
-    animation: wd-in 0.3s 1.9s forwards;
-  }
-  .wd-row:hover .wd-sql .r1,
-  .wd-row:focus-visible .wd-sql .r1 {
-    animation-delay: 2.05s;
-  }
-  .wd-row:hover .wd-sql .r2,
-  .wd-row:focus-visible .wd-sql .r2 {
-    animation-delay: 2.2s;
-  }
-  .wd-row:hover .wd-sql .n,
-  .wd-row:focus-visible .wd-sql .n {
-    animation-delay: 2.9s;
-  }
-  .wd-row:hover .wd-sql .r i::before,
-  .wd-row:focus-visible .wd-sql .r i::before {
-    animation: wd-bar 0.9s var(--ease) 2s forwards;
-  }
-  .wd-row:hover .wd-sql .r1 i::before,
-  .wd-row:focus-visible .wd-sql .r1 i::before {
-    animation-delay: 2.15s;
-  }
-  .wd-row:hover .wd-sql .r2 i::before,
-  .wd-row:focus-visible .wd-sql .r2 i::before {
-    animation-delay: 2.3s;
+  .wd-gc *,
+  .wd-gc.on[data-phase] * {
+    transition: none !important;
   }
 }
 
@@ -289,12 +365,6 @@
 @keyframes wd-in {
   to {
     opacity: 1;
-  }
-}
-
-@keyframes wd-bar {
-  to {
-    transform: scaleX(1);
   }
 }
 
