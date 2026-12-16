@@ -1,0 +1,60 @@
+.bs-group + .bs-group {
+  margin-top: clamp(36px, 6vh, 64px);
+}
+
+.bs-gh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 14px;
+}
+
+.bs-gh h3 {
+  margin: 0;
+  font: 400 clamp(17px, 1.5vw, 20px) var(--disp);
+}
+
+.bs-gh p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+
+/* One row per shoot: scrolls sideways, photos keep their own shape. */
+.bs-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+
+.bs-row figure {
+  margin: 0;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.bs-row img,
+.bs-row video {
+  display: block;
+  height: clamp(220px, 34vh, 340px);
+  width: auto;
+  max-width: 80vw;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.bs-row video {
+  aspect-ratio: 4 / 5;
+}
+
+.bs-row figcaption {
+  margin-top: 6px;
+  font: 12px var(--mono);
+  color: var(--mute);
+  max-width: 30ch;
+}

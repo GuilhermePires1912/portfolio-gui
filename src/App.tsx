@@ -6,6 +6,7 @@ import { Hero } from './sections/Hero';
 import { WhatIDo } from './sections/WhatIDo';
 import { Featured } from './sections/Featured';
 import { Campaigns } from './sections/Campaigns';
+import { Backstage } from './sections/Backstage';
 import { Products } from './sections/Products';
 import { Career } from './sections/Career';
 import { Recognition } from './sections/Recognition';
@@ -28,6 +29,7 @@ export default function App() {
             <WhatIDo />
             <Featured />
             <Campaigns />
+            <Backstage />
             <Products />
             <Career />
             <Recognition />
