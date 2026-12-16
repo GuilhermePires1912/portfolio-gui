@@ -99,8 +99,9 @@ export function Campaigns() {
                     <figure key={v.src}>
                       <video
                         src={v.src}
+                        poster={v.poster}
                         controls
-                        preload="metadata"
+                        preload="none"
                         playsInline
                         onError={(e) => e.currentTarget.parentElement?.setAttribute('data-failed', '')}
                       />
