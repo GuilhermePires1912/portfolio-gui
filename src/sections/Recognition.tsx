@@ -23,37 +23,37 @@ const awards: { prize: L; campaign: string }[] = [
   },
 ];
 
-type Quote = { name: string; role: L; quote?: L };
+type Quote = { name: string; title: string; company: string; relation: L; quote: string; href: string };
 
 /**
- * Recommendations from LinkedIn, quoted in their original words (not
- * translated). Cuts are marked with […]; never write a quote on someone's
- * behalf.
+ * Recommendations from LinkedIn. The person comes first (name, title,
+ * company); the quote is a short excerpt in their original English, with
+ * cuts marked by […] or an ellipsis. Never write a quote on someone's behalf.
  */
-const david =
-  "Gui is an absolute legend. We brought him on to help us build the self-serve platform for our MCP and data APIs. […] He truly operated across the entire stack, from the database schema all the way to the UX. And he did it all while consistently delivering well QA’d code every day. […] His PRs explain the reasoning behind every product and engineering decision he made. […] I would work with him again in a heartbeat.";
-const joyce =
-  "I had the opportunity to work with Guilherme and during this time he demonstrated a good understanding of the dynamics within the Sports industry and was one of our go-to individuals for sports-related topics.";
+const RECS = "https://www.linkedin.com/in/gui-pires/details/recommendations/";
 
 const quotes: Quote[] = [
   {
     name: "David Noah",
-    role: {
-      en: "Co-founder & CTO, Zeer AI, managed Gui",
-      pt: "Co-founder & CTO, Zeer AI, gestor do Gui",
-    },
-    quote: { en: david, pt: david },
+    title: "Co-founder & CTO",
+    company: "Zeer AI",
+    relation: { en: "Managed Gui directly", pt: "Gestor direto do Gui" },
+    quote:
+      "Gui is an absolute legend. […] He truly operated across the entire stack, from the database schema all the way to the UX.",
+    href: RECS,
   },
   {
     name: "Joyce Prestes",
-    role: { en: "Meta, managed Gui", pt: "Meta, gestora do Gui" },
-    quote: { en: joyce, pt: joyce },
+    title: "Lead, AI Products & Content Engineering",
+    company: "Meta",
+    relation: { en: "Managed Gui directly", pt: "Gestora direta do Gui" },
+    quote: "…one of our go-to individuals for sports-related topics.",
+    href: RECS,
   },
 ];
 
 export function Recognition() {
   const { t } = useLang();
-  const filled = quotes.filter((q) => q.quote);
 
   return (
     <section id="recognition" className="band rc">
@@ -71,23 +71,24 @@ export function Recognition() {
           ))}
         </ol>
 
-        {filled.length > 0 && (
-          <>
-            <h3 className="rc-qh">
-              {t({ en: "Recommendations", pt: "Recomendações" })}
-            </h3>
-            <div className="rc-quotes" lang="en">
-              {filled.map((q) => (
-                <figure key={q.name}>
-                  <blockquote>{t(q.quote!)}</blockquote>
-                  <figcaption>
-                    {q.name}, {t(q.role)}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </>
-        )}
+        <h3 className="rc-qh">{t({ en: "Recommendations", pt: "Recomendações" })}</h3>
+        <div className="rc-quotes">
+          {quotes.map((q) => (
+            <figure key={q.name}>
+              <figcaption>
+                <span className="rc-name">{q.name}</span>
+                <span className="rc-title">
+                  {q.title} <b>{q.company}</b>
+                </span>
+                <span className="rc-rel">{t(q.relation)}</span>
+              </figcaption>
+              <blockquote lang="en">“{q.quote}”</blockquote>
+              <a className="rc-link" href={q.href} target="_blank" rel="noreferrer">
+                {t({ en: "Full recommendation on LinkedIn", pt: "Recomendação completa no LinkedIn" })} ↗
+              </a>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
