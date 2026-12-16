@@ -53,6 +53,8 @@ type Case = {
   kv: string;
   line: L;
   result?: L;
+  /** The headline number on the card, with the goal next to it for comparison. */
+  stat?: { value: L; goal?: L; unit: L };
   /** What went out on each front, counted from the delivery sheets. */
   delivered?: [front: L, what: L][];
   trailer?: Clip;
@@ -81,6 +83,7 @@ const cases: Case[] = [
     title: 'Veronika com K',
     kv: '/img/veronika-kv-800.webp',
     line: { en: 'Launch built on emotion and urgency.', pt: 'Lançamento apoiado em emoção e urgência.' },
+    stat: { value: { en: '56,000+', pt: '56 mil+' }, goal: { en: 'goal 8,000', pt: 'meta 8 mil' }, unit: { en: 'new subscribers. The goal was doubled in less than a week after the premiere.', pt: 'novos assinantes. A meta dobrou em menos de uma semana após a estreia.' } },
     result: {
       en: '56,000+ new subscribers against a goal of 8,000. The goal was doubled in less than a week after the premiere.',
       pt: '56 mil+ novos assinantes para uma meta de 8 mil. A meta dobrou em menos de uma semana após a estreia.',
@@ -101,6 +104,7 @@ const cases: Case[] = [
     title: 'Jogada de Risco',
     kv: '/img/jogada-kv-800.webp',
     line: { en: 'Launch campaign for the series.', pt: 'Campanha de lançamento da série.' },
+    stat: { value: { en: '44,000+', pt: '44 mil+' }, goal: { en: 'goal 24,000', pt: 'meta 24 mil' }, unit: { en: 'new users', pt: 'novos usuários' } },
     result: {
       en: '44,000+ new users against a goal of 24,000.',
       pt: '44 mil+ novos usuários para uma meta de 24 mil.',
@@ -127,6 +131,7 @@ const cases: Case[] = [
     title: 'Arcanjo Renegado',
     kv: '/img/arcanjo-kv-800.webp',
     line: { en: 'Launch campaign for the fifth season.', pt: 'Campanha de lançamento da quinta temporada.' },
+    stat: { value: { en: '71,000+', pt: '71 mil+' }, goal: { en: 'goal 40,000', pt: 'meta 40 mil' }, unit: { en: 'new users, since the premiere on November 12.', pt: 'novos usuários, desde a estreia, em 12 de novembro.' } },
     result: {
       en: '71,000+ new users against a goal of 40,000, since the premiere on November 12.',
       pt: '71 mil+ novos usuários para uma meta de 40 mil, desde a estreia, em 12 de novembro.',
@@ -150,6 +155,7 @@ const cases: Case[] = [
       en: 'Third season: trailers, social cuts and a special activation with former Big Brother Brasil contestants that reached 7M+ organic views.',
       pt: 'Terceira temporada: trailers, cortes para social e uma ação especial com ex-BBBs que passou de 7 milhões de views orgânicos.',
     },
+    stat: { value: { en: '2 Golds', pt: '2 ouros' }, unit: { en: 'G.E.M.A. Awards Latin America', pt: 'G.E.M.A. Awards Latin America' } },
     result: { en: 'Two Golds at the G.E.M.A. Awards Latin America.', pt: 'Dois ouros no G.E.M.A. Awards Latin America.' },
     youtube: 'bfS1UtfC_Q0',
     images: [
@@ -210,7 +216,17 @@ export function Featured() {
             <button type="button" className="ft-card" key={c.id} onClick={() => setOpen(c)}>
               <KeyVisual title={c.title} src={c.kv} className="ft-kv" />
               <span className="ft-name">{c.title}</span>
-              {c.result ? <span className="ft-result">{t(c.result)}</span> : <span className="ft-result">{t(c.line)}</span>}
+              {c.stat ? (
+                <>
+                  <span className="ft-stat">
+                    <b>{t(c.stat.value)}</b>
+                    {c.stat.goal && <small>{t(c.stat.goal)}</small>}
+                  </span>
+                  <span className="ft-result">{t(c.stat.unit)}</span>
+                </>
+              ) : (
+                <span className="ft-result">{t(c.result ?? c.line)}</span>
+              )}
               <span className="ft-open">
                 {c.trailer || c.youtube ? t({ en: 'Watch the work', pt: 'Ver as peças' }) : t({ en: 'See more', pt: 'Ver mais' })} ↗
               </span>
