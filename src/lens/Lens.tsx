@@ -106,21 +106,41 @@ export function LensProvider({ children }: { children: ReactNode }) {
 
     const setR = (r: string) => xr.style.setProperty('--r', r);
 
-    const onMove = (e: PointerEvent) => {
-      mx = e.clientX;
-      my = e.clientY;
+    const setSpot = (el: HTMLElement | null) => {
+      if (el === spot) return;
+      spot = el;
+      setR(el ? `${R_SPOT}px` : '0px');
+      document.body.classList.toggle('lx-on', !!el);
+      document.body.classList.remove('lx-hold');
+      if (!el && chip.current) chip.current.textContent = '';
+    };
+
+    /** Re-reads what is under the cursor; called on move and when the page scrolls under a still mouse. */
+    const update = (target: Element | null) => {
       if (srcRef.current || !fine) return;
-      const el = (e.target as Element | null)?.closest<HTMLElement>(SPOT) ?? null;
-      if (el !== spot) {
-        spot = el;
-        setR(el ? `${R_SPOT}px` : '0px');
-        document.body.classList.toggle('lx-on', !!el);
-      }
-      const inner = (e.target as Element | null)?.closest<HTMLElement>('h1,h2,h3,h4,p,img,figure,li,a,pre,' + SPOT);
-      if (spot && inner && chip.current) {
+      const el = target?.closest<HTMLElement>(SPOT) ?? null;
+      setSpot(el);
+      const inner = target?.closest<HTMLElement>('h1,h2,h3,h4,p,img,figure,li,a,pre,' + SPOT);
+      if (el && inner && chip.current) {
         const r = inner.getBoundingClientRect();
         chip.current.textContent = `${tagOf(inner)}  ${Math.round(r.width)}×${Math.round(r.height)}`;
       }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      mx = e.clientX;
+      my = e.clientY;
+      update(e.target as Element | null);
+    };
+    // Scrolling moves the page, not the mouse, so no pointermove fires: check again.
+    const onScroll = () => {
+      if (mx < -999) return;
+      update(document.elementFromPoint(mx, my));
+    };
+    // Leaving the window (or the tab losing focus) always switches the lens off.
+    const off = () => setSpot(null);
+    const onOut = (e: MouseEvent) => {
+      if (!e.relatedTarget) off();
     };
     const onDown = () => {
       if (spot && !srcRef.current) {
@@ -155,6 +175,9 @@ export function LensProvider({ children }: { children: ReactNode }) {
     const main = document.querySelector('main');
     if (main) mo.observe(main, { childList: true, subtree: true, characterData: true });
     addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('mouseout', onOut);
+    addEventListener('blur', off);
     addEventListener('pointerdown', onDown);
     addEventListener('pointerup', onUp);
     raf = requestAnimationFrame(tick);
@@ -166,6 +189,9 @@ export function LensProvider({ children }: { children: ReactNode }) {
       ro.disconnect();
       mo.disconnect();
       removeEventListener('pointermove', onMove);
+      removeEventListener('scroll', onScroll);
+      document.removeEventListener('mouseout', onOut);
+      removeEventListener('blur', off);
       removeEventListener('pointerdown', onDown);
       removeEventListener('pointerup', onUp);
     };
