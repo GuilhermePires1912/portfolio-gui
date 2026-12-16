@@ -366,11 +366,19 @@
 .wd-code {
   margin: 0;
   height: 100%;
-  padding: 16px;
+  padding: 18px 20px;
   color: #e8e8ea;
-  font: 12px/1.65 var(--mono);
+  font: 12.5px/1.75 var(--mono);
   white-space: pre;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wd-code .lg {
+  display: block;
 }
 
 .wd-code .c {
@@ -379,6 +387,42 @@
 
 .wd-code .k {
   color: #9aa5ff;
+}
+
+.wd-code .cur i {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: #9aa5ff;
+  animation: wd-blink 1s steps(1) infinite;
+}
+
+/* On hover (mouse only), the run prints one line at a time. */
+@media (hover: hover) and (pointer: fine) and (min-width: 861px) {
+  .wd-code .lg {
+    opacity: 0;
+  }
+  .wd-row:hover .wd-code .lg,
+  .wd-row:focus-visible .wd-code .lg {
+    animation: wd-in 0.15s calc(0.35s + var(--d) * 0.32s) forwards;
+  }
+}
+
+@keyframes wd-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-code .lg {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .wd-code .cur i {
+    animation: none;
+  }
 }
 
 /* No hover on touch: previews are always shown under each row. */
