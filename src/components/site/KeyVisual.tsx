@@ -13,7 +13,8 @@ type Props = {
 export function KeyVisual({ title, src, className = '', contain }: Props) {
   return (
     <figure className={`kv ${contain ? 'kv-contain' : ''} ${className}`}>
-      {src && contain && <img className="kv-bg" src={src} alt="" aria-hidden="true" loading="lazy" />}
+      {/* The blurred backdrop is decoration, so it is a CSS background, not an image. */}
+      {src && contain && <div className="kv-bg" aria-hidden="true" style={{ backgroundImage: `url(${src})` }} />}
       {src ? (
         <img className="kv-fg" src={src} alt={`${title} key visual`} loading="lazy" />
       ) : (

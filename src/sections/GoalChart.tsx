@@ -67,10 +67,11 @@ const noHover = () => window.matchMedia('(max-width: 860px), (pointer: coarse)')
 
 /** 0 → 1 over `ms`, restarting whenever `key` changes while active. */
 function useProgress(active: boolean, key: string, delay: number, ms = 900) {
-  const [p, setP] = useState(0);
+  const [p, setP] = useState(1);
   useEffect(() => {
+    // Closed or never opened: show the final numbers.
     if (!active) {
-      setP(0);
+      setP(1);
       return;
     }
     if (reducedMotion()) {
@@ -101,7 +102,7 @@ export function GoalChart() {
   const [phase, setPhase] = useState<'intro' | 'live'>('intro');
   const [hover, setHover] = useState<string | null>(null);
 
-  // Opens with the row on desktop, with the viewport on touch.
+  // Replays its intro when the row opens on desktop (hover or keyboard focus).
   useEffect(() => {
     const el = ref.current;
     const row = el?.closest('.wd-row');
@@ -119,11 +120,8 @@ export function GoalChart() {
       setPhase('intro');
       setHover(null);
     };
-    if (noHover()) {
-      const io = new IntersectionObserver(([e]) => (e?.isIntersecting ? open() : close()), { threshold: 0.5 });
-      io.observe(el);
-      return () => io.disconnect();
-    }
+    // Touch screens: the chart stays drawn and filled; the view switch still works.
+    if (noHover()) return;
     const out = (e: Event) => {
       const next = (e as FocusEvent).relatedTarget as Node | null;
       if (!next || !row.contains(next)) close();

@@ -295,85 +295,79 @@
   min-height: 1.65em;
 }
 
-/* Intro (only where the row opens on hover): the query types in, the rows
-   fade up and the bars draw. Touch screens get the same, on scroll. */
-.wd-gc:not(.on) .ty {
-  width: 0;
+/* The chart is drawn and filled by default (phones, keyboard, no motion).
+   Where the row opens on hover, the intro replays from empty: the query
+   types in, the rows fade up and the bars grow. */
+.wd-gc.on[data-phase='intro'] .ty {
+  animation: gc-type 0.55s steps(30) both;
 }
 
-.wd-gc:not(.on) .gc-r,
-.wd-gc:not(.on) .gc-foot {
-  opacity: 0;
-}
-
-.wd-gc:not(.on) .fill,
-.wd-gc:not(.on) .base {
-  width: 0;
-}
-
-.wd-gc:not(.on) .tick {
-  opacity: 0;
-}
-
-.wd-gc.on .ty {
-  width: 0;
-  animation: wd-type 0.55s steps(30) forwards;
-}
-
-.wd-gc.on .t1 {
+.wd-gc.on[data-phase='intro'] .t1 {
   animation-delay: 0.2s;
 }
 
-.wd-gc.on .t2 {
+.wd-gc.on[data-phase='intro'] .t2 {
   animation-duration: 0.3s;
   animation-delay: 0.8s;
 }
 
-.wd-gc.on .t3 {
+.wd-gc.on[data-phase='intro'] .t3 {
   animation-delay: 1.1s;
 }
 
-.wd-gc.on .t3.re {
-  animation-delay: 0s;
+/* Switching view retypes the ORDER BY line. */
+.wd-gc[data-phase='live'] .t3.re {
+  animation: gc-type 0.55s steps(30) both;
 }
 
 .wd-gc.on[data-phase='intro'] .gc-r {
-  opacity: 0;
-  animation: wd-in 0.3s calc(1.6s + var(--i) * 0.12s) forwards;
+  animation: gc-in 0.3s calc(1.6s + var(--i) * 0.12s) both;
 }
 
 .wd-gc.on[data-phase='intro'] .fill,
-.wd-gc.on[data-phase='intro'] .base,
+.wd-gc.on[data-phase='intro'] .base {
+  animation: gc-grow 0.85s var(--ease) calc(1.7s + var(--i) * 0.12s) both;
+}
+
 .wd-gc.on[data-phase='intro'] .tick {
-  transition-delay: calc(1.7s + var(--i) * 0.12s);
+  animation: gc-in 0.3s calc(2s + var(--i) * 0.12s) both;
 }
 
 .wd-gc.on[data-phase='intro'] .gc-foot {
-  opacity: 0;
-  animation: wd-in 0.3s 2.3s forwards;
+  animation: gc-in 0.3s 2.3s both;
 }
 
-.wd-gc[data-phase='live'] .fill,
-.wd-gc[data-phase='live'] .base,
-.wd-gc[data-phase='live'] .tick {
+.wd-gc .fill,
+.wd-gc .base,
+.wd-gc .tick {
   transition-delay: 0.25s;
 }
 
+@keyframes gc-type {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--n);
+  }
+}
+
+@keyframes gc-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes gc-grow {
+  from {
+    width: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .wd-gc .ty,
-  .wd-gc.on .ty {
-    width: auto;
-    animation: none;
-  }
-  .wd-gc .gc-r,
-  .wd-gc .gc-foot,
-  .wd-gc.on[data-phase] .gc-r,
-  .wd-gc.on[data-phase] .gc-foot {
-    opacity: 1;
-    animation: none;
-  }
   .wd-gc *,
   .wd-gc.on[data-phase] * {
+    animation: none !important;
     transition: none !important;
   }
 }
