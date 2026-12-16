@@ -81,7 +81,7 @@ const cases: Case[] = [
   {
     id: 'veronika',
     title: 'Veronika com K',
-    kv: '/img/veronika-kv-800.webp',
+    kv: '/img/veronika-poster-800.webp',
     line: { en: 'Launch built on emotion and urgency.', pt: 'Lançamento apoiado em emoção e urgência.' },
     stat: { value: { en: '56,000+', pt: '56 mil+' }, goal: { en: 'goal 8,000', pt: 'meta 8 mil' }, unit: { en: 'new subscribers. The goal was doubled in less than a week after the premiere.', pt: 'novos assinantes. A meta dobrou em menos de uma semana após a estreia.' } },
     result: {
