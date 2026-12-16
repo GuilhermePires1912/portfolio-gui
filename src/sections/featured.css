@@ -67,6 +67,27 @@
   color: var(--acc);
 }
 
+/* The headline number, in the same display style as the indicators in Products. */
+/* Number, then the goal right under it, the same on every card. */
+.ft-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.ft-stat b {
+  font: 400 clamp(26px, 2.6vw, 40px) / 1.05 var(--disp);
+  color: var(--acc);
+  white-space: nowrap;
+}
+
+.ft-stat small {
+  font: 13px var(--mono);
+  color: var(--mute);
+  white-space: nowrap;
+}
+
 .ft-result {
   font-size: 15px;
   color: var(--mute);
