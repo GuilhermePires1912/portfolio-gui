@@ -179,9 +179,6 @@ export function Hero() {
             pt: 'Estrategista de marketing e desenvolvedor full-stack.',
           })}
         </p>
-        <p className="hero-hint">
-          {t({ en: 'Hover the name to see its code.', pt: 'Passe o cursor no nome para ver o código.' })}
-        </p>
       </div>
     </section>
   );
