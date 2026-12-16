@@ -38,7 +38,10 @@ const fronts: { name: L; text: L }[] = [
   },
   {
     name: { en: 'OOH', pt: 'OOH' },
-    text: { en: 'Out-of-home in the city.', pt: 'Mídia exterior na cidade.' },
+    text: {
+      en: 'Bus shelters, street clocks, newsstands, metro, trains, airports, building façades, stadium screens and cinemas.',
+      pt: 'Abrigos de ônibus, relógios de rua, bancas, metrô, trem, aeroportos, fachadas de prédios, telas de estádio e cinema.',
+    },
   },
   {
     name: { en: 'Specials', pt: 'Especiais' },

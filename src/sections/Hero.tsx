@@ -163,7 +163,7 @@ export function Hero() {
     <section className="hero" ref={heroRef} id="hero">
       <canvas className="hero-fx" ref={cvRef} aria-hidden="true" />
       <div className="hero-top">
-        <span>Rio de Janeiro, Brazil</span>
+        <span>{t({ en: 'Rio de Janeiro, Brazil', pt: 'Rio de Janeiro, Brasil' })}</span>
         <span>{t({ en: 'Open to remote work', pt: 'Aberto a trabalho remoto' })}</span>
       </div>
       <Inspect className="hero-mid" code={'<h1>GUILHERME\nPIRES</h1>'} fit>

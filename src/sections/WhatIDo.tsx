@@ -7,7 +7,7 @@ import './what-i-do.css';
 /** One layer of the stack: the tools, and what they do in plain words. */
 type Layer = { layer: L; tools: string; what: L };
 
-type Row = { title: L; text: L; tools?: string; stack?: Layer[]; preview: ReactNode };
+type Row = { title: L; text: L; tools?: L; stack?: Layer[]; preview: ReactNode };
 
 const devStack: Layer[] = [
   {
@@ -61,7 +61,7 @@ const rows: Row[] = [
       en: 'I lead the launch squads, up to 15 people across creative, media, CRM, OOH, TV and press. I set the communication strategy for each front and write the campaign concept and tagline.',
       pt: 'Lidero os squads de lançamento, até 15 pessoas entre criação, mídia, CRM, OOH, TV e imprensa. Defino a estratégia de comunicação de cada frente e escrevo o conceito e a tagline da campanha.',
     },
-    tools: 'Campaign planning, media, B2C, B2B, B2B2C',
+    tools: { en: 'Campaign planning, media, B2C, B2B, B2B2C', pt: 'Planejamento de campanha, mídia, B2C, B2B, B2B2C' },
     preview: (
       <img
         src="/img/gui-set-800.webp"
@@ -76,7 +76,7 @@ const rows: Row[] = [
       en: 'Journeys for each audience, active, inactive, cart abandonment and former subscribers, across email, push, Smart Intervention and premium highlights in the platform. Segmentation and A/B tests, with CAC, LTV and retention on the table every week.',
       pt: 'Jornadas para cada público, ativo, inativo, abandono de carrinho e ex-assinante, entre e-mail, push, Smart Intervention e destaque premium na plataforma. Segmentação e testes A/B, com CAC, LTV e retenção na mesa toda semana.',
     },
-    tools: 'Salesforce, RD Station, SQL, Power BI',
+    tools: { en: 'Salesforce, RD Station, SQL, Power BI', pt: 'Salesforce, RD Station, SQL, Power BI' },
     preview: <GoalChart />,
   },
   {
@@ -104,7 +104,7 @@ export function WhatIDo() {
             <h3>{t(r.title)}</h3>
             <div>
               <p>{t(r.text)}</p>
-              {r.tools && <small>{r.tools}</small>}
+              {r.tools && <small>{t(r.tools)}</small>}
               {r.stack && (
                 <dl className="wd-stack">
                   {r.stack.map((x) => (
