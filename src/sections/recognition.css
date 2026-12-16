@@ -30,11 +30,19 @@
   text-align: right;
 }
 
+.rc-qh {
+  margin: clamp(40px, 6vh, 72px) 0 0;
+  font: 13px var(--mono);
+  color: var(--acc);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 .rc-quotes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(18px, 4vw, 64px);
-  padding-top: clamp(40px, 6vh, 72px);
+  padding-top: 18px;
 }
 
 .rc-quotes figure {
