@@ -1,4 +1,5 @@
-@media (pointer: coarse) {
+/* The code view is a mouse-only extra; the hint only shows where it works. */
+@media (hover: none), (pointer: coarse) {
   .pd-hint {
     display: none;
   }

@@ -111,7 +111,6 @@ export function WhatIDo() {
       <div className="wrap">
         <div className="sec-h">
           <h2>{t({ en: 'What I do', pt: 'O que eu faço' })}</h2>
-          <p>{t({ en: 'Hover a row to see an example.', pt: 'Passe o cursor numa linha para ver um exemplo.' })}</p>
         </div>
         {rows.map((r) => (
           <div className="wd-row" key={r.title.en} tabIndex={0}>

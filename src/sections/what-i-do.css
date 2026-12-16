@@ -96,31 +96,22 @@
   --tbase: #3b4280;
 }
 
-/* Preview revealed top-down on hover. */
+/* Every example is visible from the start; hover only adds motion. */
 .wd-pv {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--tb);
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.55s var(--ease);
-}
-
-.wd-row:hover .wd-pv,
-.wd-row:has(:focus-visible) .wd-pv,
-.wd-row:focus-visible .wd-pv {
-  clip-path: inset(0);
 }
 
 .wd-pv img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.08);
   transition: transform 1.2s var(--ease);
 }
 
 .wd-row:hover .wd-pv img {
-  transform: scale(1);
+  transform: scale(1.05);
 }
 
 /* CRM: launch results as a query, with a sign-ups / vs goal switch.
@@ -372,18 +363,6 @@
   }
 }
 
-@keyframes wd-type {
-  to {
-    width: var(--n);
-  }
-}
-
-@keyframes wd-in {
-  to {
-    opacity: 1;
-  }
-}
-
 .wd-code {
   margin: 0;
   height: 100%;
@@ -419,14 +398,17 @@
   animation: wd-blink 1s steps(1) infinite;
 }
 
-/* On hover (mouse only), the run prints one line at a time. */
+/* The full run is shown by default. On hover (mouse only), it replays one line at a time. */
 @media (hover: hover) and (pointer: fine) and (min-width: 861px) {
-  .wd-code .lg {
-    opacity: 0;
-  }
   .wd-row:hover .wd-code .lg,
   .wd-row:focus-visible .wd-code .lg {
-    animation: wd-in 0.15s calc(0.35s + var(--d) * 0.32s) forwards;
+    animation: wd-print 0.15s calc(0.35s + var(--d) * 0.32s) both;
+  }
+}
+
+@keyframes wd-print {
+  from {
+    opacity: 0;
   }
 }
 
@@ -446,13 +428,10 @@
   }
 }
 
-/* No hover on touch: previews are always shown under each row. */
+/* Touch and narrow screens: one column, the example under the text. */
 @media (max-width: 860px), (pointer: coarse) {
   .wd-row {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .wd-pv {
-    clip-path: none;
   }
   .wd-row:hover h3 {
     transform: none;
