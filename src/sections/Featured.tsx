@@ -120,6 +120,8 @@ const cases: Case[] = [
     images: [
       { src: '/img/jogada-ooh-1600.webp', alt: { en: 'Jogada de Risco OOH', pt: 'OOH de Jogada de Risco' } },
       { src: '/img/jogada-capa-1600.webp', alt: { en: 'Jogada de Risco newspaper cover', pt: 'Capa de jornal de Jogada de Risco' } },
+      { src: '/img/jogada-collabs-1600.webp', alt: { en: 'Individual pieces the cast posted in collab', pt: 'Peças individuais que o elenco postou em collab' } },
+      { src: '/img/jogada-crm-1600.webp', alt: { en: 'CRM email for the premiere', pt: 'E-mail de CRM da estreia' } },
     ],
   },
   {
