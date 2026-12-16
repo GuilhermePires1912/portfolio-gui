@@ -1,5 +1,6 @@
 import { useLang } from '../i18n';
 import { Inspect } from '../lens/Lens';
+import { cvs } from '../content/cv';
 import './contact.css';
 
 const EMAIL = 'guipires1912@hotmail.com';
@@ -34,10 +35,6 @@ export function Contact() {
                   {PHONE} ↗
                 </a>
               </li>
-              <li>
-                <span>{t({ en: 'Phone', pt: 'Telefone' })}</span>
-                <a href={`tel:${PHONE.replace(/[^+\d]/g, '')}`}>{PHONE}</a>
-              </li>
               {links.map((l) => (
                 <li key={l.label}>
                   <span>{l.label}</span>
@@ -46,6 +43,16 @@ export function Contact() {
                   </a>
                 </li>
               ))}
+              <li className="ct-cv">
+                <span>CV (PDF)</span>
+                <div>
+                  {cvs.map((c) => (
+                    <a key={c.label.en} href={t(c.file)} download>
+                      {t(c.label)} ↓
+                    </a>
+                  ))}
+                </div>
+              </li>
             </ul>
           </div>
         </Inspect>

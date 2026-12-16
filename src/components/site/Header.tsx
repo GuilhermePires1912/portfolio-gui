@@ -2,6 +2,7 @@ import { useLang } from '../../i18n';
 import { useTheme } from '../../theme';
 import { useLens } from '../../lens/Lens';
 import type { L } from '../../content/types';
+import { cvs } from '../../content/cv';
 import './header.css';
 
 const links: { href: string; label: L }[] = [
@@ -29,6 +30,9 @@ export function Header() {
         ))}
       </nav>
       <div className="hd-tools">
+        <a className="hd-cv" href={t(cvs[0]!.file)} download>
+          CV <span aria-hidden="true">↓</span>
+        </a>
         <button
           type="button"
           aria-pressed={source}
