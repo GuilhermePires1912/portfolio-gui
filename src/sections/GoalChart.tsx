@@ -4,30 +4,38 @@ import type { L } from '../content/types';
 
 /**
  * Launch results read as a query on a launches table. Two views of the same
- * rows: total sign-ups, and sign-ups divided by the goal. Switching re-sorts
+ * rows: total results, and results divided by the goal. Switching re-sorts
  * the rows, so the campaign that beat its goal by the widest margin climbs to
  * the top. The intro plays each time the row opens; the chart then flips to
  * the goal view once on its own, unless someone picked a view first.
  */
 
-type Launch = { id: string; signups: number; goal: number; note: L };
+/** `goal` is null where the result has no goal to compare with. */
+type Launch = { id: string; results: number; goal: number | null; note: L; unit?: L };
 
 const launches: Launch[] = [
   {
+    id: 'bbb_26',
+    results: 390000,
+    goal: null,
+    unit: { en: 'sales', pt: 'vendas' },
+    note: { en: '-- total sales', pt: '-- total de vendas' },
+  },
+  {
     id: 'arcanjo_renegado',
-    signups: 71000,
+    results: 71000,
     goal: 40000,
     note: { en: '-- fifth season, premiere Nov 12', pt: '-- quinta temporada, estreia em 12/11' },
   },
   {
     id: 'veronika_com_k',
-    signups: 56000,
+    results: 56000,
     goal: 8000,
     note: { en: '-- goal doubled in less than a week', pt: '-- meta dobrada em menos de uma semana' },
   },
   {
     id: 'jogada_de_risco',
-    signups: 44000,
+    results: 44000,
     goal: 24000,
     note: { en: '-- new series, premiere Jul 23', pt: '-- série nova, estreia em 23/07' },
   },
@@ -35,18 +43,19 @@ const launches: Launch[] = [
 
 type Mode = 'total' | 'goal';
 
-const ratio = (l: Launch) => l.signups / l.goal;
-const maxTotal = Math.max(...launches.map((l) => l.signups));
-const maxRatio = Math.max(...launches.map(ratio));
+const ratio = (l: Launch) => (l.goal ? l.results / l.goal : null);
+const maxTotal = Math.max(...launches.map((l) => l.results));
+const maxRatio = Math.max(...launches.map((l) => ratio(l) ?? 0));
 
 const order: Record<Mode, string[]> = {
-  total: [...launches].sort((a, b) => b.signups - a.signups).map((l) => l.id),
-  goal: [...launches].sort((a, b) => ratio(b) - ratio(a)).map((l) => l.id),
+  total: [...launches].sort((a, b) => b.results - a.results).map((l) => l.id),
+  // NULLS LAST: a launch with no goal drops to the bottom.
+  goal: [...launches].sort((a, b) => (ratio(b) ?? -1) - (ratio(a) ?? -1)).map((l) => l.id),
 };
 
 const sortLine: Record<Mode, string> = {
-  total: '   -# ORDER BY signups DESC;',
-  goal: '   -# ORDER BY signups / goal DESC;',
+  total: '   -# results DESC;',
+  goal: '   -# results / goal DESC NULLS LAST;',
 };
 
 const INTRO_MS = 1700;
@@ -157,7 +166,14 @@ export function GoalChart() {
   const label =
     'Launch results. ' +
     launches
-      .map((l) => `${l.id.replace(/_/g, ' ')}: ${l.signups.toLocaleString('en-US')}+ sign-ups against a goal of ${l.goal.toLocaleString('en-US')}, ${ratio(l).toFixed(1)} times the goal.`)
+      .map((l) => {
+        const name = l.id.replace(/_/g, ' ');
+        const n = l.results.toLocaleString('en-US');
+        const r = ratio(l);
+        return l.goal && r
+          ? `${name}: ${n}+ new users against a goal of ${l.goal.toLocaleString('en-US')}, ${r.toFixed(1)} times the goal.`
+          : `${name}: ${n} ${l.unit?.en ?? 'results'}, no goal to compare.`;
+      })
       .join(' ');
 
   return (
@@ -174,7 +190,7 @@ export function GoalChart() {
         </span>
         <div className="gc-tabs" role="group" aria-label={t({ en: 'Chart view', pt: 'Visão do gráfico' })}>
           <button type="button" aria-pressed={mode === 'total'} onClick={() => pick('total')}>
-            {t({ en: 'sign-ups', pt: 'inscritos' })}
+            {t({ en: 'total', pt: 'total' })}
           </button>
           <button type="button" aria-pressed={mode === 'goal'} onClick={() => pick('goal')}>
             {t({ en: 'vs goal', pt: 'vs meta' })}
@@ -184,10 +200,10 @@ export function GoalChart() {
 
       <div className="gc-q" aria-hidden="true" key={`q-${run}`}>
         <p className="ty t1" style={{ '--n': '36ch' } as CSSProperties}>
-          <span className="p">crm=#</span> SELECT campaign, signups, goal
+          <span className="p">crm=#</span> SELECT campaign, results, goal
         </p>
-        <p className="ty t2" style={{ '--n': '19ch' } as CSSProperties}>
-          <span className="p">{'   -#'}</span> FROM launches
+        <p className="ty t2" style={{ '--n': '28ch' } as CSSProperties}>
+          <span className="p">{'   -#'}</span> FROM launches ORDER BY
         </p>
         <p
           className={`ty t3${phase === 'live' ? ' re' : ''}`}
@@ -203,16 +219,22 @@ export function GoalChart() {
         {launches.map((l) => {
           const i = rank.indexOf(l.id);
           const r = ratio(l);
-          const w = mode === 'total' ? l.signups / maxTotal : r / maxRatio;
-          const g = mode === 'total' ? l.goal / maxTotal : 1 / maxRatio;
+          const w = mode === 'total' ? l.results / maxTotal : (r ?? 0) / maxRatio;
+          const g = l.goal ? (mode === 'total' ? l.goal / maxTotal : 1 / maxRatio) : 0;
+          const count = (Math.round((l.results * p) / 1000) * 1000).toLocaleString('en-US');
           const value =
+            mode === 'total' ? `${count}${l.goal ? '+' : ''}` : r ? `${(r * p).toFixed(1)}×` : '—';
+          const sub =
             mode === 'total'
-              ? `${(Math.round((l.signups * p) / 1000) * 1000).toLocaleString('en-US')}+`
-              : `${(r * p).toFixed(1)}×`;
-          const sub = mode === 'total' ? `/ ${l.goal / 1000}k` : t({ en: 'of goal', pt: 'da meta' });
+              ? l.goal
+                ? `/ ${l.goal / 1000}k`
+                : t(l.unit ?? { en: '', pt: '' })
+              : r
+                ? t({ en: 'of goal', pt: 'da meta' })
+                : t({ en: 'no goal', pt: 'sem meta' });
           return (
             <div
-              className={`gc-r${hover && hover !== l.id ? ' dim' : ''}`}
+              className={`gc-r${hover && hover !== l.id ? ' dim' : ''}${l.goal ? '' : ' nogoal'}`}
               key={l.id}
               style={{ '--i': i, '--w': w, '--g': g } as CSSProperties}
               onMouseEnter={() => setHover(l.id)}

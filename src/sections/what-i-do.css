@@ -256,8 +256,14 @@
   transition: left 0.85s var(--ease);
 }
 
+/* A launch with no goal: no tick, and no bar in the goal view. */
+.gc-r.nogoal .tick,
+.gc-r.nogoal .base {
+  display: none;
+}
+
 .gc-foot {
-  margin: 0.6em 0 0;
+  margin: 0.9em 0 0;
   color: #8a8b93;
   min-height: 1.65em;
 }
