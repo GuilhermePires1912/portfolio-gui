@@ -72,10 +72,10 @@ const rows: Row[] = [
   {
     title: { en: 'Marketing strategy', pt: 'Estratégia de marketing' },
     text: {
-      en: 'I lead the launch squads, up to 15 people across creative, media, CRM, OOH, TV and press. I set the communication strategy for each front and write the campaign concept and tagline.',
-      pt: 'Lidero os squads de lançamento, até 15 pessoas entre criação, mídia, CRM, OOH, TV e imprensa. Defino a estratégia de comunicação de cada frente e escrevo o conceito e a tagline da campanha.',
+      en: 'On every launch I lead the squad, set the communication strategy for each front and write the campaign concept and tagline. Every piece goes through my approval: scripts, KVs, landing pages, emails and spots.',
+      pt: 'Em todo lançamento eu lidero o squad, defino a estratégia de comunicação de cada frente e escrevo o conceito e a tagline da campanha. Toda peça passa pela minha aprovação: roteiros, KVs, landing pages, e-mails e vídeos.',
     },
-    tools: { en: 'Campaign planning, media, B2C, B2B, B2B2C', pt: 'Planejamento de campanha, mídia, B2C, B2B, B2B2C' },
+    tools: { en: 'Campaign planning, media', pt: 'Planejamento de campanha, mídia' },
     preview: (
       <img
         src="/img/gui-set-800.webp"
@@ -87,8 +87,8 @@ const rows: Row[] = [
   {
     title: { en: 'CRM and data', pt: 'CRM e dados' },
     text: {
-      en: 'Journeys for each audience, active, inactive, cart abandonment and former subscribers, across email, push, Smart Intervention and premium highlights in the platform. Segmentation and A/B tests, with CAC, LTV and retention on the table every week.',
-      pt: 'Jornadas para cada público, ativo, inativo, abandono de carrinho e ex-assinante, entre e-mail, push, Smart Intervention e destaque premium na plataforma. Segmentação e testes A/B, com CAC, LTV e retenção na mesa toda semana.',
+      en: 'Segmentation, A/B tests and social listening, with CAC, LTV and retention on the table every week.',
+      pt: 'Segmentação, testes A/B e social listening, com CAC, LTV e retenção na mesa toda semana.',
     },
     tools: { en: 'Salesforce, RD Station, SQL, Power BI', pt: 'Salesforce, RD Station, SQL, Power BI' },
     preview: <GoalChart />,
