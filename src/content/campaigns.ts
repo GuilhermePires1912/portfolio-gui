@@ -1,6 +1,6 @@
 import type { L } from './types';
 
-export type Video = { src: string; label: string };
+export type Video = { src: string; poster: string; label: string };
 
 export type Campaign = {
   slug: string;
@@ -24,9 +24,13 @@ export type Campaign = {
 
 const img = (name: string, w: 800 | 1600 = 1600) => `/img/${name}-${w}.webp`;
 
+/** A social cut served from public/video/cuts (720p, faststart), with its poster frame. */
+const cut = (id: string, label: string): Video => ({ src: `/video/cuts/${id}.mp4`, poster: `/video/cuts/${id}-poster.webp`, label });
+
 /**
- * Cuts are on files.catbox.moe. The principal trailers, once on a temporary
- * host that expired, now point to their official YouTube uploads.
+ * Cuts are re-encoded copies served by the site itself (they used to be on
+ * files.catbox.moe, which proved unreliable). The principal trailers point to
+ * their official YouTube uploads.
  */
 export const campaigns: Campaign[] = [
   {
@@ -42,10 +46,10 @@ export const campaigns: Campaign[] = [
     trailer: { youtube: 'KZEO3WTMMPM', source: 'Globoplay' },
     gallery: [img('monica-kv-horiz'), img('monica-kv-vert')],
     videos: [
-      { src: 'https://files.catbox.moe/yei1ad.mp4', label: 'Social 1' },
-      { src: 'https://files.catbox.moe/p6phh4.mp4', label: 'Social 2' },
-      { src: 'https://files.catbox.moe/5mqjvx.mp4', label: 'Fun track 16:9' },
-      { src: 'https://files.catbox.moe/k0vo6z.mp4', label: 'Fun track 9:16' },
+      cut('yei1ad', 'Social 1'),
+      cut('p6phh4', 'Social 2'),
+      cut('5mqjvx', 'Fun track 16:9'),
+      cut('k0vo6z', 'Fun track 9:16'),
     ],
     extra: {
       title: { en: 'Special project: the light rail', pt: 'Projeto especial: VLT' },
@@ -86,10 +90,10 @@ export const campaigns: Campaign[] = [
     thumb: img('vs-kv-horiz', 800),
     gallery: [img('vs-kv-horiz'), img('vs-kv-vert')],
     videos: [
-      { src: 'https://files.catbox.moe/b4655l.mp4', label: 'Promo 60s' },
-      { src: 'https://files.catbox.moe/4k5dj4.mp4', label: 'Janela' },
-      { src: 'https://files.catbox.moe/roiw98.mp4', label: 'Queda' },
-      { src: 'https://files.catbox.moe/i8vqv8.mp4', label: 'Banheiro' },
+      cut('b4655l', 'Promo 60s'),
+      cut('4k5dj4', 'Janela'),
+      cut('roiw98', 'Queda'),
+      cut('i8vqv8', 'Banheiro'),
     ],
   },
   {
@@ -104,9 +108,9 @@ export const campaigns: Campaign[] = [
     thumb: img('minhamae-kv3', 800),
     gallery: [img('minhamae-kv3'), img('minhamae-kv'), img('minhamae-kv2')],
     videos: [
-      { src: 'https://files.catbox.moe/h6j3e1.mp4', label: 'Trailer 30s' },
-      { src: 'https://files.catbox.moe/f6toh7.mp4', label: 'Vertical 9:16' },
-      { src: 'https://files.catbox.moe/2rrrol.mp4', label: 'Social' },
+      cut('h6j3e1', 'Trailer 30s'),
+      cut('f6toh7', 'Vertical 9:16'),
+      cut('2rrrol', 'Social'),
     ],
   },
   {
@@ -122,9 +126,9 @@ export const campaigns: Campaign[] = [
     trailer: { youtube: 'FFlzHY05v4Y', source: 'Globoplay' },
     gallery: [img('a-divisao-kv-horiz'), img('a-divisao-kv-vert')],
     videos: [
-      { src: 'https://files.catbox.moe/59bhph.mp4', label: 'Multiplication' },
-      { src: 'https://files.catbox.moe/mqy45y.mp4', label: 'Subtraction' },
-      { src: 'https://files.catbox.moe/dkt5kw.mp4', label: 'Sum' },
+      cut('59bhph', 'Multiplication'),
+      cut('mqy45y', 'Subtraction'),
+      cut('dkt5kw', 'Sum'),
     ],
   },
   {
@@ -139,10 +143,10 @@ export const campaigns: Campaign[] = [
     thumb: img('cilada-kv', 800),
     gallery: [img('cilada-kv'), img('cilada-kv2'), img('cilada-poster')],
     videos: [
-      { src: 'https://files.catbox.moe/gwk9qj.mp4', label: 'Trailer 60s' },
-      { src: 'https://files.catbox.moe/aezc1f.mp4', label: 'Scenes 9:16' },
-      { src: 'https://files.catbox.moe/h3ziut.mp4', label: 'YouTube bumper' },
-      { src: 'https://files.catbox.moe/x8f7g1.mp4', label: 'Feed 9:16' },
+      cut('gwk9qj', 'Trailer 60s'),
+      cut('aezc1f', 'Scenes 9:16'),
+      cut('h3ziut', 'YouTube bumper'),
+      cut('x8f7g1', 'Feed 9:16'),
     ],
   },
   {
@@ -158,8 +162,8 @@ export const campaigns: Campaign[] = [
     trailer: { youtube: 'j2LPE5paeK8', source: 'Billboard Brasil' },
     gallery: [img('raul-kv'), img('raul-kv-noite'), img('raul-kv-dia')],
     videos: [
-      { src: 'https://files.catbox.moe/ftybzt.mp4', label: 'Reacts 60s' },
-      { src: 'https://files.catbox.moe/0kv6wk.mp4', label: '30s 9:16' },
+      cut('ftybzt', 'Reacts 60s'),
+      cut('0kv6wk', '30s 9:16'),
     ],
   },
 ];
