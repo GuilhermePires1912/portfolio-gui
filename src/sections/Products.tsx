@@ -4,7 +4,7 @@ import { Inspect } from '../lens/Lens';
 import './products.css';
 
 type Product = {
-  name: string;
+  name: L;
   meta: L;
   pitch: L;
   built: L[];
@@ -17,39 +17,42 @@ type Product = {
 
 const products: Product[] = [
   {
-    name: 'Zeer AI',
-    meta: { en: 'Full-stack / platform engineer, freelance, since 2026', pt: 'Full-stack / platform engineer, freelance, desde 2026' },
+    name: { en: 'Self-serve AI platform', pt: 'Plataforma de IA self-serve' },
+    meta: {
+      en: 'Zeer AI, a US AI company · full-stack, freelance, since 2026',
+      pt: 'Zeer AI, empresa americana de IA · full-stack, freelance, desde 2026',
+    },
     pitch: {
-      en: 'Self-serve platform for an MCP server that brings B2B buying-intent data into AI assistants like Claude, ChatGPT and Cursor.',
-      pt: 'Plataforma self-serve de um servidor MCP que leva dados de intenção de compra B2B para assistentes de IA como Claude, ChatGPT e Cursor.',
+      en: 'The platform where companies sign up on their own, get an access key and plug business data into AI assistants like Claude, ChatGPT and Cursor, without talking to sales.',
+      pt: 'A plataforma onde as empresas se cadastram sozinhas, pegam uma chave de acesso e conectam dados de negócio a assistentes de IA como Claude, ChatGPT e Cursor, sem falar com vendas.',
     },
     built: [
       {
-        en: 'The whole customer journey: sign-up, onboarding, workspace provisioning, partner attribution and a dashboard for usage, billing and settings',
-        pt: 'A jornada inteira do cliente: cadastro, onboarding, provisionamento de workspace, atribuição de parceiros e painel de uso, cobrança e configurações',
+        en: 'The whole customer journey, from sign-up and onboarding to a dashboard for usage and settings',
+        pt: 'A jornada inteira do cliente, do cadastro e do onboarding ao painel de uso e configurações',
       },
       {
-        en: 'Company accounts: one workspace per company, found by email domain, with join requests approved by the admin',
-        pt: 'Contas por empresa: um workspace por empresa, descoberto pelo domínio do e-mail, com pedidos de entrada aprovados pelo admin',
+        en: 'Company accounts: colleagues are found by their email domain and join once the admin approves',
+        pt: 'Contas por empresa: colegas são encontrados pelo domínio do e-mail e entram quando o admin aprova',
       },
       {
-        en: 'API keys shown once, with scopes, soft revocation and an audit trail',
-        pt: 'Chaves de API exibidas uma única vez, com escopos, revogação suave e trilha de auditoria',
+        en: 'Access keys shown only once, which can be revoked at any time, with a record of who created each one',
+        pt: 'Chaves de acesso exibidas uma única vez, revogáveis a qualquer momento, com registro de quem criou cada uma',
       },
       {
-        en: 'OAuth revocation with a deny list instead of an allow list, removing a database write from every authenticated call',
-        pt: 'Revogação de OAuth com lista de negação em vez de lista de permissão, tirando uma escrita no banco de cada chamada autenticada',
+        en: 'Secure sign-in for AI assistants, with access that can be cut off instantly',
+        pt: 'Login seguro para assistentes de IA, com acesso que pode ser cortado na hora',
       },
       {
-        en: 'A Postgres SECURITY DEFINER function as the contract between services, tested on disposable Neon branches in CI',
-        pt: 'Uma função Postgres SECURITY DEFINER como contrato entre serviços, testada em branches descartáveis do Neon no CI',
+        en: 'Automated tests on every change, run against a throwaway copy of the database',
+        pt: 'Testes automáticos em toda mudança, rodando contra uma cópia descartável do banco',
       },
     ],
-    stack: 'Next.js, TypeScript, Tailwind, Prisma, PostgreSQL (Neon), Clerk, Zod, Vitest, GitHub Actions, Render',
-    code: '<Product\n  name="Zeer AI"\n  role="full-stack"\n  auth={clerkOrgs}\n  revoke="denyList"\n/>',
+    stack: 'Next.js, TypeScript, Tailwind, Prisma, PostgreSQL (Neon), Clerk, OAuth, Zod, Vitest, GitHub Actions, Render',
+    code: '<Product\n  name="Self-serve AI platform"\n  company="Zeer AI"\n  stack="full"\n  signup="self-serve"\n/>',
   },
   {
-    name: 'Caretick',
+    name: { en: 'Caretick', pt: 'Caretick' },
     meta: { en: 'Personal project, built with AI, since 2026', pt: 'Projeto pessoal, feito com IA, desde 2026' },
     pitch: {
       en: 'Free medication reminders for the whole family, kids, older parents and pets: whoever confirms first closes the dose for everyone. Built with Claude Code, with me as the product owner directing the AI.',
@@ -120,10 +123,10 @@ export function Products() {
         </div>
 
         {products.map((p) => (
-          <Inspect className="pd-item" key={p.name} code={p.code}>
+          <Inspect className="pd-item" key={p.name.en} code={p.code}>
             <article>
               <header className="pd-head">
-                <h3>{p.name}</h3>
+                <h3>{t(p.name)}</h3>
                 <p className="pd-meta">{t(p.meta)}</p>
               </header>
               <div className="pd-body">
