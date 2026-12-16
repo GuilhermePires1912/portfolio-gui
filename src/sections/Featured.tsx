@@ -89,8 +89,8 @@ const cases: Case[] = [
     kv: '/img/jogada-kv-800.webp',
     line: { en: 'Launch campaign for the series.', pt: 'Campanha de lançamento da série.' },
     result: {
-      en: 'More than twice the sales goal, with 46,000+ new users.',
-      pt: 'Mais que o dobro da meta de vendas, com 46 mil+ novos usuários.',
+      en: '44,000+ new users against a goal of 24,000.',
+      pt: '44 mil+ novos usuários para uma meta de 24 mil.',
     },
     trailer: vid('jogada-trailer', TRAILER),
     teaser: vid('jogada-teaser-9x16', TEASER),

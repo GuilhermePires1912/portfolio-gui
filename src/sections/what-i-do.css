@@ -140,7 +140,7 @@
 }
 
 .wd-sql .r2 i::before {
-  width: 64.8%;
+  width: 62%;
 }
 
 .wd-sql .r em {
@@ -153,19 +153,25 @@
   white-space: nowrap;
 }
 
-.wd-sql .r2 em {
-  right: calc(35.2% + 0.8ch);
+/* Goals: a white tick on the scale (71,000 = full width).
+   Veronika 8,000 = 11.3%, Jogada de Risco 24,000 = 33.8%. */
+.wd-sql .r1 {
+  --goal: 11.3%;
 }
 
-/* The goal: a white tick at 8,000 / 71,000 of the scale. */
+.wd-sql .r2 {
+  --goal: 33.8%;
+}
+
 .wd-sql .goal {
-  left: calc(11.3% + 0.8ch);
+  left: calc(var(--goal) + 0.8ch);
 }
 
-.wd-sql .r1 i::after {
+.wd-sql .r1 i::after,
+.wd-sql .r2 i::after {
   content: '';
   position: absolute;
-  left: 11.3%;
+  left: var(--goal);
   top: -3px;
   bottom: -3px;
   width: 2px;
