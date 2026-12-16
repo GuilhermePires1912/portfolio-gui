@@ -41,22 +41,66 @@
 .rc-quotes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 4vw, 64px);
+  gap: clamp(28px, 4vw, 64px);
   padding-top: 18px;
 }
 
+/* The person leads: name big, title and company under it, quote last. */
 .rc-quotes figure {
   margin: 0;
-}
-
-.rc-quotes blockquote {
-  margin: 0 0 14px;
-  font: 500 clamp(18px, 1.6vw, 22px) / 1.45 var(--sans);
+  display: flex;
+  flex-direction: column;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
 }
 
 .rc-quotes figcaption {
-  font: 13px var(--mono);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rc-name {
+  font: 400 clamp(26px, 3vw, 44px) / 1.1 var(--disp);
+  letter-spacing: -0.01em;
+}
+
+.rc-title {
+  font: 500 clamp(16px, 1.4vw, 19px) / 1.35 var(--sans);
+}
+
+.rc-title b {
+  font-weight: 600;
+  color: var(--acc);
+}
+
+.rc-title b::before {
+  content: "· ";
   color: var(--mute);
+  font-weight: 400;
+}
+
+.rc-rel {
+  font: 13px/1.5 var(--mono);
+  color: var(--mute);
+}
+
+.rc-quotes blockquote {
+  margin: 18px 0 12px;
+  font: 400 clamp(15px, 1.2vw, 17px) / 1.5 var(--sans);
+  color: var(--mute);
+  max-width: 48ch;
+}
+
+.rc-link {
+  margin-top: auto;
+  font: 13px/1.5 var(--mono);
+  color: var(--acc);
+  text-decoration: none;
+}
+
+.rc-link:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 760px) {
