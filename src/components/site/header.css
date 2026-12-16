@@ -65,29 +65,141 @@
   color: #fff;
 }
 
-/* Small hint under the language switch, shown only in the English version. */
-.hd-note {
-  position: absolute;
-  right: var(--g);
-  top: calc(100% + 6px);
-  margin: 0;
-  font: 12px var(--sans);
+/* Language: both options visible, the current one highlighted. */
+.hd-tools .hd-lang {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  border: 1px solid var(--line);
+  font: 13px var(--mono);
+}
+
+.hd-lang span {
+  color: var(--line);
+}
+
+.hd-tools .hd-lang button {
+  height: 100%;
+  border: 0;
+  padding: 0 9px;
   color: var(--mute);
-  pointer-events: none;
+}
+
+.hd-tools .hd-lang button:hover {
+  color: var(--ink);
+}
+
+.hd-tools .hd-lang button[aria-pressed='true'] {
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--acc);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.hd-tools .hd-burger {
+  display: none;
+}
+
+.hd-bars,
+.hd-bars::before {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  position: relative;
+}
+
+.hd-bars::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+}
+
+.hd-bars {
+  margin-top: -5px;
+}
+
+.hd-open .hd-bars {
+  transform: translateY(2.5px) rotate(45deg);
+}
+
+.hd-open .hd-bars::before {
+  top: 0;
+  transform: rotate(-90deg);
+}
+
+.hd-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  padding: 8px var(--g) 22px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.hd-menu[hidden] {
+  display: none;
+}
+
+.hd-menu nav a {
+  display: block;
+  padding: 12px 0;
+  font: 400 22px/1.2 var(--disp);
+  border-bottom: 1px solid var(--line);
+}
+
+.hd-menu-cv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.hd-menu-cv span {
+  width: 100%;
+  font: 13px var(--mono);
+  color: var(--mute);
+}
+
+.hd-menu-cv a {
+  color: var(--acc);
+}
+
+.hd-menu-tools {
+  display: flex;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.hd-menu-tools button {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  font: 13px var(--mono);
+}
+
+.hd-menu-tools button[aria-pressed='true'] {
+  background: var(--bp);
+  border-color: var(--bp);
+  color: #fff;
 }
 
 @media (max-width: 760px) {
   .hd {
     gap: 10px;
   }
-  .hd-nav {
+  .hd-nav,
+  .hd-tools .hd-wide {
     display: none;
   }
-  .hd-tools button {
-    padding: 0 7px;
-  }
-  /* No room on phones: the CVs are in Contact. */
-  .hd-cv {
-    display: none !important;
+  .hd-tools .hd-burger {
+    display: inline-flex;
   }
 }
