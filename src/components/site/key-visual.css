@@ -31,3 +31,20 @@
   background: #0b0b0c;
   padding: 6px 10px 6px 0;
 }
+
+/* Whole vertical KV over a blurred copy of itself. */
+.kv-contain {
+  position: relative;
+}
+
+.kv-contain .kv-bg {
+  position: absolute;
+  inset: 0;
+  filter: blur(24px) saturate(1.1);
+  transform: scale(1.3) !important;
+}
+
+.kv-contain .kv-fg {
+  position: relative;
+  object-fit: contain;
+}

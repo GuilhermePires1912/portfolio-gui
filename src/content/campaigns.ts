@@ -10,6 +10,8 @@ export type Campaign = {
   text: L;
   /** Card image (800 px). Without one, the typographic placeholder is used. */
   thumb?: string;
+  /** The card image is vertical: show it whole instead of cropping. */
+  thumbVertical?: boolean;
   /** Large images for the detail view (1600 px). */
   gallery: string[];
   videos: Video[];
@@ -61,7 +63,9 @@ export const campaigns: Campaign[] = [
       en: 'The edition with the biggest reach and interactions in the history of the Globoplay Instagram profile.',
       pt: 'A edição de maior alcance e interações da história do Instagram do Globoplay.',
     },
-    gallery: [],
+    thumb: img('bbb26-kv', 800),
+    thumbVertical: true,
+    gallery: [img('bbb26-kv')],
     videos: [],
   },
   {

@@ -104,6 +104,10 @@ const cases: Case[] = [
     title: 'Arcanjo Renegado',
     kv: '/img/arcanjo-kv-800.webp',
     line: { en: 'Launch campaign for the fifth season.', pt: 'Campanha de lançamento da quinta temporada.' },
+    result: {
+      en: '71,000+ new users since the premiere on November 12.',
+      pt: '71 mil+ novos usuários desde a estreia, em 12 de novembro.',
+    },
     trailer: vid('arcanjo-trailer', TRAILER),
     teaser: vid('arcanjo-teaser-9x16', TEASER),
   },
