@@ -62,6 +62,10 @@
   transform: scale(1);
 }
 
+.wd-pv:has(.wd-sql) {
+  aspect-ratio: 4 / 3;
+}
+
 .wd-sql {
   height: 100%;
   padding: clamp(12px, 1.6vw, 20px);
@@ -127,12 +131,16 @@
   transform-origin: left;
 }
 
-.wd-sql .r1 i::before {
+.wd-sql .r0 i::before {
   width: 100%;
 }
 
+.wd-sql .r1 i::before {
+  width: 78.9%;
+}
+
 .wd-sql .r2 i::before {
-  width: 82%;
+  width: 64.8%;
 }
 
 .wd-sql .r em {
@@ -146,18 +154,18 @@
 }
 
 .wd-sql .r2 em {
-  right: calc(18% + 0.8ch);
+  right: calc(35.2% + 0.8ch);
 }
 
-/* The goal: a white tick at 8,000 / 56,000 of the bar. */
+/* The goal: a white tick at 8,000 / 71,000 of the scale. */
 .wd-sql .goal {
-  left: calc(14.3% + 0.8ch);
+  left: calc(11.3% + 0.8ch);
 }
 
 .wd-sql .r1 i::after {
   content: '';
   position: absolute;
-  left: 14.3%;
+  left: 11.3%;
   top: -3px;
   bottom: -3px;
   width: 2px;
@@ -193,9 +201,13 @@
   .wd-row:focus-visible .wd-sql .n {
     animation: wd-in 0.3s 1.9s forwards;
   }
+  .wd-row:hover .wd-sql .r1,
+  .wd-row:focus-visible .wd-sql .r1 {
+    animation-delay: 2.05s;
+  }
   .wd-row:hover .wd-sql .r2,
   .wd-row:focus-visible .wd-sql .r2 {
-    animation-delay: 2.05s;
+    animation-delay: 2.2s;
   }
   .wd-row:hover .wd-sql .n,
   .wd-row:focus-visible .wd-sql .n {
@@ -205,9 +217,13 @@
   .wd-row:focus-visible .wd-sql .r i::before {
     animation: wd-bar 0.9s var(--ease) 2s forwards;
   }
+  .wd-row:hover .wd-sql .r1 i::before,
+  .wd-row:focus-visible .wd-sql .r1 i::before {
+    animation-delay: 2.15s;
+  }
   .wd-row:hover .wd-sql .r2 i::before,
   .wd-row:focus-visible .wd-sql .r2 i::before {
-    animation-delay: 2.15s;
+    animation-delay: 2.3s;
   }
 }
 

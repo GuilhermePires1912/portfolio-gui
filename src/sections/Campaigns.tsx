@@ -26,7 +26,7 @@ export function Campaigns() {
         <div className="cp-grid">
           {campaigns.map((c) => (
             <button type="button" className="cp-card" key={c.slug} onClick={() => setOpen(c)}>
-              <KeyVisual title={c.title} src={c.thumb} />
+              <KeyVisual title={c.title} src={c.thumb} contain={c.thumbVertical} />
               <span className="cp-meta">
                 <span className="cp-title">{c.title}</span>
                 <span className="cp-kind">
