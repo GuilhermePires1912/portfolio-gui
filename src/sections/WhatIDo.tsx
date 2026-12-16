@@ -94,7 +94,13 @@ const rows: Row[] = [
       pt: 'Lidero os squads de lançamento, até 15 pessoas entre criação, mídia, CRM, OOH, TV e imprensa. Defino a estratégia de comunicação de cada frente e escrevo o conceito e a tagline da campanha.',
     },
     tools: 'Campaign planning, media, B2C, B2B, B2B2C',
-    preview: <img src="/img/osoutros-dupla-02_120x68cm-800.webp" alt="Os Outros key visual" loading="lazy" />,
+    preview: (
+      <img
+        src="/img/gui-set-800.webp"
+        alt="Guilherme directing Can Yaman on the El Turco promo day"
+        loading="lazy"
+      />
+    ),
   },
   {
     title: { en: 'CRM and data', pt: 'CRM e dados' },
