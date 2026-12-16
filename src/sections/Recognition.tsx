@@ -71,7 +71,21 @@ export function Recognition() {
           ))}
         </ol>
 
-        <h3 className="rc-qh">{t({ en: "Recommendations", pt: "Recomendações" })}</h3>
+      </div>
+    </section>
+  );
+}
+
+/** Recommendations get their own section, high on the page, right after Featured campaigns. */
+export function Recommendations() {
+  const { t } = useLang();
+
+  return (
+    <section id="recommendations" className="band rc">
+      <div className="wrap">
+        <div className="sec-h">
+          <h2>{t({ en: "Recommendations", pt: "Recomendações" })}</h2>
+        </div>
         <div className="rc-quotes">
           {quotes.map((q) => (
             <figure key={q.name}>
