@@ -9,7 +9,7 @@ import { Campaigns } from './sections/Campaigns';
 import { Backstage } from './sections/Backstage';
 import { Products } from './sections/Products';
 import { Career } from './sections/Career';
-import { Recognition } from './sections/Recognition';
+import { Recognition, Recommendations } from './sections/Recognition';
 import { Contact } from './sections/Contact';
 import './styles/tokens.css';
 import './styles/base.css';
@@ -28,6 +28,7 @@ export default function App() {
             <Hero />
             <WhatIDo />
             <Featured />
+            <Recommendations />
             <Campaigns />
             <Backstage />
             <Products />
