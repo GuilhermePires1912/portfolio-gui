@@ -44,7 +44,7 @@
 
 .wd-stack div {
   display: grid;
-  grid-template-columns: 10ch minmax(0, 1fr);
+  grid-template-columns: 11ch minmax(0, 1fr);
   gap: 0 1.5ch;
   padding: 7px 0;
   border-top: 1px solid var(--line);
@@ -68,17 +68,6 @@
   color: var(--mute);
 }
 
-.wd-more {
-  display: inline-block;
-  margin-top: 14px;
-  font: 13px/1.5 var(--mono);
-  color: var(--acc);
-  text-decoration: none;
-}
-
-.wd-more:hover {
-  text-decoration: underline;
-}
 
 /* Preview revealed top-down on hover. */
 .wd-pv {

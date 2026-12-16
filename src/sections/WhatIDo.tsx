@@ -7,33 +7,38 @@ import './what-i-do.css';
 /** One layer of the stack: the tools, and what they do in plain words. */
 type Layer = { layer: L; tools: string; what: L };
 
-type Row = { title: L; text: L; tools?: string; stack?: Layer[]; more?: { href: string; label: L }; preview: ReactNode };
+type Row = { title: L; text: L; tools?: string; stack?: Layer[]; preview: ReactNode };
 
 const devStack: Layer[] = [
   {
-    layer: { en: 'Interface', pt: 'Interface' },
-    tools: 'React, Next.js, TypeScript, Tailwind',
-    what: { en: 'What people see and click', pt: 'O que a pessoa vê e clica' },
+    layer: { en: 'Languages', pt: 'Linguagens' },
+    tools: 'TypeScript, JavaScript, SQL, HTML, CSS',
+    what: { en: 'The base of everything below', pt: 'A base de tudo que vem abaixo' },
   },
   {
-    layer: { en: 'Data', pt: 'Dados' },
-    tools: 'Node.js, PostgreSQL, Prisma, SQL, Zod',
-    what: { en: 'Accounts, keys and usage, stored and validated', pt: 'Contas, chaves e uso, guardados e validados' },
+    layer: { en: 'Front-end', pt: 'Front-end' },
+    tools: 'React, Next.js, React Native (Expo), Tailwind, Material UI, Vite',
+    what: { en: 'Screens people see and use, on web and mobile', pt: 'As telas que a pessoa vê e usa, na web e no celular' },
+  },
+  {
+    layer: { en: 'Back-end', pt: 'Back-end' },
+    tools: 'Node.js, PostgreSQL, Prisma, Supabase, Zod',
+    what: { en: 'Data stored, validated and served', pt: 'Dados guardados, validados e entregues' },
   },
   {
     layer: { en: 'Access', pt: 'Acesso' },
-    tools: 'Clerk, OAuth, API keys',
+    tools: 'Clerk, OAuth, JWT, API keys',
     what: { en: 'Who gets in, and to what', pt: 'Quem entra, e no quê' },
   },
   {
-    layer: { en: 'Shipping', pt: 'Entrega' },
-    tools: 'Vitest, GitHub Actions, Render, Netlify, Cloudflare, Supabase',
+    layer: { en: 'Delivery', pt: 'Entrega' },
+    tools: 'Vitest, Git, GitHub Actions, Netlify, Render, Cloudflare',
     what: { en: 'Tested on every pull request, then deployed', pt: 'Testado em toda PR, depois publicado' },
   },
   {
-    layer: { en: 'AI', pt: 'IA' },
-    tools: 'Claude Code, MCP',
-    what: { en: 'I build with AI, and for AI assistants', pt: 'Construo com IA, e para assistentes de IA' },
+    layer: { en: 'Data and AI', pt: 'Dados e IA' },
+    tools: 'Power BI, Claude Code, Cursor, MCP, AI agents',
+    what: { en: 'Reports for the team, and building with and for AI', pt: 'Relatórios para o time, e construir com IA e para IA' },
   },
 ];
 
@@ -77,11 +82,10 @@ const rows: Row[] = [
   {
     title: { en: 'Development', pt: 'Desenvolvimento' },
     text: {
-      en: 'I build products from zero, from the product document to code in production. At Zeer AI, a US data startup, I built the self-serve platform around their MCP server end to end, from the database schema to the UX: sign-up, company workspaces, API keys, OAuth for AI assistants and usage metering.',
-      pt: 'Construo produtos do zero, do documento de produto ao código em produção. Na Zeer AI, startup de dados dos EUA, construí de ponta a ponta a plataforma self-serve em volta do servidor MCP deles, do schema do banco à UX: cadastro, workspaces por empresa, chaves de API, OAuth para assistentes de IA e medição de uso.',
+      en: 'Full-stack developer. I take a product from the first document to production: interface, back end, database, sign-in and deploy. Experience at a US AI company, Zeer AI, with every pull request and document in English.',
+      pt: 'Desenvolvedor full-stack. Levo um produto do primeiro documento até a produção: interface, back-end, banco de dados, login e deploy. Experiência numa empresa americana de IA, a Zeer AI, com PRs e documentação em inglês.',
     },
     stack: devStack,
-    more: { href: '#products', label: { en: 'Zeer AI in detail', pt: 'Zeer AI em detalhe' } },
     preview: code,
   },
 ];
@@ -113,11 +117,6 @@ export function WhatIDo() {
                     </div>
                   ))}
                 </dl>
-              )}
-              {r.more && (
-                <a className="wd-more" href={r.more.href}>
-                  {t(r.more.label)} ↓
-                </a>
               )}
             </div>
             <div className="wd-pv">{r.preview}</div>
