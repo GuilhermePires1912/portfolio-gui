@@ -36,6 +36,50 @@
   color: var(--mute);
 }
 
+/* Development: the stack by layer, each with what it does in plain words. */
+.wd-stack {
+  margin: 16px 0 0;
+  max-width: 46ch;
+}
+
+.wd-stack div {
+  display: grid;
+  grid-template-columns: 10ch minmax(0, 1fr);
+  gap: 0 1.5ch;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.wd-stack dt {
+  font: 12px/1.6 var(--mono);
+  color: var(--acc);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wd-stack dd {
+  margin: 0;
+  font: 14px/1.45 var(--sans);
+}
+
+.wd-stack dd span {
+  display: block;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.wd-more {
+  display: inline-block;
+  margin-top: 14px;
+  font: 13px/1.5 var(--mono);
+  color: var(--acc);
+  text-decoration: none;
+}
+
+.wd-more:hover {
+  text-decoration: underline;
+}
+
 /* Preview revealed top-down on hover. */
 .wd-pv {
   aspect-ratio: 16 / 10;

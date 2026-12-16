@@ -3,7 +3,38 @@ import { useLang } from '../i18n';
 import type { L } from '../content/types';
 import './what-i-do.css';
 
-type Row = { title: L; text: L; tools: string; preview: ReactNode };
+/** One layer of the stack: the tools, and what they do in plain words. */
+type Layer = { layer: L; tools: string; what: L };
+
+type Row = { title: L; text: L; tools?: string; stack?: Layer[]; more?: { href: string; label: L }; preview: ReactNode };
+
+const devStack: Layer[] = [
+  {
+    layer: { en: 'Interface', pt: 'Interface' },
+    tools: 'React, Next.js, TypeScript, Tailwind',
+    what: { en: 'What people see and click', pt: 'O que a pessoa vê e clica' },
+  },
+  {
+    layer: { en: 'Data', pt: 'Dados' },
+    tools: 'Node.js, PostgreSQL, Prisma, SQL, Zod',
+    what: { en: 'Accounts, keys and usage, stored and validated', pt: 'Contas, chaves e uso, guardados e validados' },
+  },
+  {
+    layer: { en: 'Access', pt: 'Acesso' },
+    tools: 'Clerk, OAuth, API keys',
+    what: { en: 'Who gets in, and to what', pt: 'Quem entra, e no quê' },
+  },
+  {
+    layer: { en: 'Shipping', pt: 'Entrega' },
+    tools: 'Vitest, GitHub Actions, Render, Netlify, Cloudflare, Supabase',
+    what: { en: 'Tested on every pull request, then deployed', pt: 'Testado em toda PR, depois publicado' },
+  },
+  {
+    layer: { en: 'AI', pt: 'IA' },
+    tools: 'Claude Code, MCP',
+    what: { en: 'I build with AI, and for AI assistants', pt: 'Construo com IA, e para assistentes de IA' },
+  },
+];
 
 /** Real results, read like a query on a launches table. Types in on hover. */
 const query = (
@@ -77,10 +108,11 @@ const rows: Row[] = [
   {
     title: { en: 'Development', pt: 'Desenvolvimento' },
     text: {
-      en: 'I build products from zero, from the product document and the brand to sign-up, workspaces, API keys and billing running in production.',
-      pt: 'Construo produtos do zero, do documento de produto e da marca até cadastro, workspaces, chaves de API e cobrança rodando em produção.',
+      en: 'I build products from zero, from the product document to code in production. At Zeer AI, a US data startup, I built the self-serve platform around their MCP server end to end, from the database schema to the UX: sign-up, company workspaces, API keys, OAuth for AI assistants and usage metering.',
+      pt: 'Construo produtos do zero, do documento de produto ao código em produção. Na Zeer AI, startup de dados dos EUA, construí de ponta a ponta a plataforma self-serve em volta do servidor MCP deles, do schema do banco à UX: cadastro, workspaces por empresa, chaves de API, OAuth para assistentes de IA e medição de uso.',
     },
-    tools: 'TypeScript, React, Next.js, Postgres, Prisma, Supabase',
+    stack: devStack,
+    more: { href: '#products', label: { en: 'Zeer AI in detail', pt: 'Zeer AI em detalhe' } },
     preview: code,
   },
 ];
@@ -99,7 +131,25 @@ export function WhatIDo() {
             <h3>{t(r.title)}</h3>
             <div>
               <p>{t(r.text)}</p>
-              <small>{r.tools}</small>
+              {r.tools && <small>{r.tools}</small>}
+              {r.stack && (
+                <dl className="wd-stack">
+                  {r.stack.map((x) => (
+                    <div key={x.layer.en}>
+                      <dt>{t(x.layer)}</dt>
+                      <dd>
+                        {x.tools}
+                        <span>{t(x.what)}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {r.more && (
+                <a className="wd-more" href={r.more.href}>
+                  {t(r.more.label)} ↓
+                </a>
+              )}
             </div>
             <div className="wd-pv">{r.preview}</div>
           </div>
