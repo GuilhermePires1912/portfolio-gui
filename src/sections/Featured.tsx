@@ -4,12 +4,7 @@ import type { L } from '../content/types';
 import { KeyVisual } from '../components/site/KeyVisual';
 import './featured.css';
 
-/** What every launch Gui runs includes, in his words. */
-const role: L = {
-  en: 'On every launch I lead the squad, set the communication strategy for each front and write the campaign concept and tagline. Every piece goes through my approval.',
-  pt: 'Em todo lançamento eu lidero o squad, defino a estratégia de comunicação de cada frente e escrevo o conceito e a tagline da campanha. Toda peça passa pela minha aprovação.',
-};
-
+/** The fronts every launch covers. Gui's role is stated once, in What I do. */
 const fronts: { name: L; text: L }[] = [
   {
     name: { en: 'TV', pt: 'TV' },
@@ -200,7 +195,6 @@ export function Featured() {
         </div>
 
         <div className="ft-how">
-          <p className="ft-role">{t(role)}</p>
           <dl className="ft-fronts">
             {fronts.map((f) => (
               <div key={f.name.en}>

@@ -12,8 +12,6 @@ const jobs: Job[] = [
     points: [
       { en: 'Lead multidisciplinary squads of up to 15 people: creative, media, CRM, OOH, TV and press', pt: 'Lidero squads multidisciplinares de até 15 pessoas: criação, mídia, CRM, OOH, TV e imprensa' },
       { en: 'Campaign strategy for B2C, B2B and B2B2C audiences; every 2026 campaign goal hit', pt: 'Estratégia de campanhas para B2C, B2B e B2B2C; todas as metas de campanha de 2026 batidas' },
-      { en: 'Approve scripts, KVs, landing pages, emails and spots for TV, social and paid media', pt: 'Aprovo roteiros, KVs, landing pages, e-mails e vídeos para TV, social e mídia paga' },
-      { en: 'CRM in Salesforce and RD Station: segmentation, A/B tests, CAC, LTV, retention and social listening', pt: 'CRM em Salesforce e RD Station: segmentação, testes A/B, CAC, LTV, retenção e social listening' },
       { en: 'Budget and negotiation with talent and production companies; the Claro TV distribution partnership', pt: 'Orçamento e negociação com talentos e produtoras; a parceria de distribuição com a Claro TV' },
       { en: 'Present campaigns to marketing managers, directors and the creators of the shows', pt: 'Apresento campanhas para gerentes e diretores de marketing e para os criadores das produções' },
     ],
@@ -22,10 +20,8 @@ const jobs: Job[] = [
     when: { en: 'Aug 2026 – now', pt: 'ago 2026 – hoje' },
     company: 'Zeer AI',
     role: { en: 'Full-stack / platform engineer (freelance, remote, US B2B)', pt: 'Full-stack / platform engineer (freelance, remoto, B2B dos EUA)' },
-    points: [
-      { en: 'Self-serve platform for an MCP server that connects B2B data to Claude, ChatGPT and Cursor', pt: 'Plataforma self-serve de um servidor MCP que conecta dados B2B ao Claude, ChatGPT e Cursor' },
-      { en: 'Pull requests and documentation in English, explaining every technical decision', pt: 'PRs e documentação em inglês, explicando cada decisão técnica' },
-    ],
+    // What was built there is in What I do (Development) and Products.
+    points: [],
   },
   {
     when: { en: 'Jun 2022 – Jul 2023', pt: 'jun 2022 – jul 2023' },
@@ -83,7 +79,6 @@ const skills: { area: L; list: string | L }[] = [
   { area: { en: 'Marketing', pt: 'Marketing' }, list: { en: 'Campaign concept and planning, media, content, squads, approvals, talent and influencer deals', pt: 'Conceito e planejamento de campanha, mídia, conteúdo, squads, aprovação de peças, negociação com talentos e influenciadores' } },
   { area: { en: 'Data and CRM', pt: 'Dados e CRM' }, list: 'SQL, PostgreSQL, Power BI, Excel, Salesforce, RD Station, HubSpot, A/B tests' },
   { area: { en: 'Media', pt: 'Mídia' }, list: 'Meta Ads Manager, Google Ads, Meta Business Suite, Buzzmonitor' },
-  { area: { en: 'Engineering', pt: 'Engenharia' }, list: 'TypeScript, React, Next.js, Node.js, Prisma, Zod, Vitest, GitHub Actions, Supabase' },
   { area: { en: 'AI', pt: 'IA' }, list: { en: 'Claude Code, Cursor, ChatGPT, Gemini, AI agents, AI video and image tools', pt: 'Claude Code, Cursor, ChatGPT, Gemini, agentes de IA, ferramentas de vídeo e imagem com IA' } },
   { area: { en: 'Creative', pt: 'Criação' }, list: 'Figma, Photoshop, Canva, CapCut, Final Cut' },
 ];

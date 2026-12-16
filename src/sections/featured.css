@@ -1,16 +1,7 @@
-/* How every launch is run: Gui's role, then the fronts. */
+/* The fronts every launch covers. */
 .ft-how {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
-  gap: clamp(20px, 4vw, 64px);
-  padding: clamp(24px, 4vh, 40px) 0 clamp(40px, 6vh, 64px);
+  padding: clamp(20px, 3vh, 32px) 0 clamp(36px, 5vh, 56px);
   border-top: 1px solid var(--ink);
-}
-
-.ft-role {
-  margin: 0;
-  font: 500 clamp(19px, 1.7vw, 24px) / 1.35 var(--sans);
-  max-width: 30ch;
 }
 
 .ft-fronts {
