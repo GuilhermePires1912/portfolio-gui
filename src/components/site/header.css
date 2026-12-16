@@ -41,7 +41,8 @@
   align-items: center;
 }
 
-.hd-tools button {
+.hd-tools button,
+.hd-tools a {
   height: 34px;
   padding: 0 10px;
   border: 1px solid var(--line);
@@ -53,7 +54,8 @@
   transition: border-color 0.2s, background 0.2s;
 }
 
-.hd-tools button:hover {
+.hd-tools button:hover,
+.hd-tools a:hover {
   border-color: var(--ink);
 }
 
@@ -83,5 +85,9 @@
   }
   .hd-tools button {
     padding: 0 7px;
+  }
+  /* No room on phones: the CVs are in Contact. */
+  .hd-cv {
+    display: none !important;
   }
 }
