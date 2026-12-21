@@ -36,6 +36,17 @@
   font-size: 15px;
 }
 
+.cr-about {
+  margin: 0 0 14px;
+  font: 500 clamp(16px, 1.3vw, 18px) / 1.4 var(--sans);
+}
+
+.cr-work {
+  margin: 6px 0 0;
+  font: 12px/1.7 var(--mono);
+  color: var(--mute);
+}
+
 .cr-points {
   margin: 0;
   padding: 0;
