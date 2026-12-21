@@ -53,7 +53,7 @@ type Case = {
   kv: string;
   line: L;
   result?: L;
-  /** The headline number on the card, with the goal next to it for comparison. */
+  /** The headline number on the card: a percentage over the goal, never the internal absolute numbers. */
   stat?: { value: L; goal?: L; unit: L };
   /** What went out on each front, counted from the delivery sheets. */
   delivered?: [front: L, what: L][];
@@ -83,10 +83,10 @@ const cases: Case[] = [
     title: 'Veronika com K',
     kv: '/img/veronika-poster-800.webp',
     line: { en: 'Launch built on emotion and urgency.', pt: 'Lançamento apoiado em emoção e urgência.' },
-    stat: { value: { en: '56,000+', pt: '56 mil+' }, goal: { en: 'goal 8,000', pt: 'meta 8 mil' }, unit: { en: 'new subscribers. The goal was doubled in less than a week after the premiere.', pt: 'novos assinantes. A meta dobrou em menos de uma semana após a estreia.' } },
+    stat: { value: { en: '+600%', pt: '+600%' }, goal: { en: 'above the goal', pt: 'acima da meta' }, unit: { en: 'New subscribers. The goal was doubled in less than a week after the premiere.', pt: 'Novos assinantes. A meta dobrou em menos de uma semana após a estreia.' } },
     result: {
-      en: '56,000+ new subscribers against a goal of 8,000. The goal was doubled in less than a week after the premiere.',
-      pt: '56 mil+ novos assinantes para uma meta de 8 mil. A meta dobrou em menos de uma semana após a estreia.',
+      en: 'New subscribers 600% above the goal. The goal was doubled in less than a week after the premiere.',
+      pt: 'Novos assinantes 600% acima da meta. A meta dobrou em menos de uma semana após a estreia.',
     },
     delivered: [
       [F.tv, { en: 'Teaser and trailer, 30 versions', pt: 'Teaser e trailer, 30 versões' }],
@@ -104,10 +104,10 @@ const cases: Case[] = [
     title: 'Jogada de Risco',
     kv: '/img/jogada-kv-800.webp',
     line: { en: 'Launch campaign for the series.', pt: 'Campanha de lançamento da série.' },
-    stat: { value: { en: '44,000+', pt: '44 mil+' }, goal: { en: 'goal 24,000', pt: 'meta 24 mil' }, unit: { en: 'new users', pt: 'novos usuários' } },
+    stat: { value: { en: '+83%', pt: '+83%' }, goal: { en: 'above the goal', pt: 'acima da meta' }, unit: { en: 'New users.', pt: 'Novos usuários.' } },
     result: {
-      en: '44,000+ new users against a goal of 24,000.',
-      pt: '44 mil+ novos usuários para uma meta de 24 mil.',
+      en: 'New users 83% above the goal.',
+      pt: 'Novos usuários 83% acima da meta.',
     },
     delivered: [
       [F.tv, { en: 'Teasers and main spot, 90+ versions', pt: 'Teasers e peça principal, 90+ versões' }],
@@ -131,10 +131,10 @@ const cases: Case[] = [
     title: 'Arcanjo Renegado',
     kv: '/img/arcanjo-kv-800.webp',
     line: { en: 'Launch campaign for the fifth season.', pt: 'Campanha de lançamento da quinta temporada.' },
-    stat: { value: { en: '71,000+', pt: '71 mil+' }, goal: { en: 'goal 40,000', pt: 'meta 40 mil' }, unit: { en: 'new users, since the premiere on November 12.', pt: 'novos usuários, desde a estreia, em 12 de novembro.' } },
+    stat: { value: { en: '+77%', pt: '+77%' }, goal: { en: 'above the goal', pt: 'acima da meta' }, unit: { en: 'New users since the premiere on November 12.', pt: 'Novos usuários desde a estreia, em 12 de novembro.' } },
     result: {
-      en: '71,000+ new users against a goal of 40,000, since the premiere on November 12.',
-      pt: '71 mil+ novos usuários para uma meta de 40 mil, desde a estreia, em 12 de novembro.',
+      en: 'New users 77% above the goal since the premiere on November 12.',
+      pt: 'Novos usuários 77% acima da meta desde a estreia, em 12 de novembro.',
     },
     delivered: [
       [F.tv, { en: 'Teaser, trailer and a crossover with Veronika, 32 versions', pt: 'Teaser, trailer e um crossover com Veronika, 32 versões' }],
@@ -199,6 +199,10 @@ export function Featured() {
           <h2>{t({ en: 'Featured campaigns', pt: 'Campanhas em destaque' })}</h2>
           <p>{t({ en: 'Launches I led for Globoplay originals.', pt: 'Lançamentos que liderei para originais do Globoplay.' })}</p>
         </div>
+        <p className="ft-big">
+          <b>100%</b>
+          <span>{t({ en: 'of 2026 campaign goals hit', pt: 'das metas de campanha de 2026 batidas' })}</span>
+        </p>
 
         <div className="ft-how">
           <dl className="ft-fronts">
