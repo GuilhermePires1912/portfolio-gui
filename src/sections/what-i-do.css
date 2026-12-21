@@ -153,32 +153,19 @@
   vertical-align: 0.08em;
 }
 
-.gc-tabs {
-  display: inline-flex;
-  border: 1px solid var(--tl2);
-  border-radius: 999px;
-  padding: 2px;
-}
-
-.gc-tabs button {
-  font: inherit;
+/* Legend: the white tick on each bar marks the goal (100%). */
+.gc-key {
   color: var(--tm);
-  background: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.1em 0.9em;
-  cursor: pointer;
-  transition: background 0.3s, color 0.3s;
+  white-space: nowrap;
 }
 
-.gc-tabs button[aria-pressed='true'] {
-  background: var(--a);
-  color: var(--tb);
-}
-
-.gc-tabs button:focus-visible {
-  outline: 1px solid var(--a2);
-  outline-offset: 1px;
+.gc-key i {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-right: 0.6ch;
+  background: var(--tstrong);
+  vertical-align: -0.1em;
 }
 
 .gc-q p {
@@ -272,12 +259,6 @@
   width: 2px;
   background: var(--tstrong);
   transition: left 0.85s var(--ease);
-}
-
-/* A launch with no goal: no tick, and no bar in the goal view. */
-.gc-r.nogoal .tick,
-.gc-r.nogoal .base {
-  display: none;
 }
 
 .gc-foot {

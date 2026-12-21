@@ -66,8 +66,8 @@ export const campaigns: Campaign[] = [
     year: 2026,
     kind: { en: 'Social', pt: 'Social' },
     text: {
-      en: '390,000 sales in total. The edition with the biggest reach and interactions in the history of the Globoplay Instagram profile. The season passed 12 billion views on TV Globo’s social profiles in its first month, and was the most-watched edition ever on Globoplay, with 36% more reach than BBB 25.',
-      pt: '390 mil vendas no total. A edição de maior alcance e interações da história do Instagram do Globoplay. A temporada passou de 12 bilhões de visualizações nas redes da TV Globo no primeiro mês e foi a edição mais consumida da história do Globoplay, com 36% mais alcance que o BBB 25.',
+      en: 'The edition with the biggest reach and interactions in the history of the Globoplay Instagram profile. The season passed 12 billion views on TV Globo’s social profiles in its first month, and was the most-watched edition ever on Globoplay, with 36% more reach than BBB 25.',
+      pt: 'A edição de maior alcance e interações da história do Instagram do Globoplay. A temporada passou de 12 bilhões de visualizações nas redes da TV Globo no primeiro mês e foi a edição mais consumida da história do Globoplay, com 36% mais alcance que o BBB 25.',
     },
     sources: [
       { label: 'Omelete, 25/02/2026', href: 'https://www.omelete.com.br/series-tv/bbb-26-recorde-primeiro-mes-programa' },
